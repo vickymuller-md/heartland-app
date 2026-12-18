@@ -29,7 +29,7 @@ export function Colophon() {
               only. This release does not establish FDA clearance or
               authorization and does not resolve medical-device classification.
               It does not replace clinical judgment or institutional policy.
-              Public tools use synthetic data; tester registration may collect
+              Public tools use synthetic data. Access requests may collect
               account contact information. Authenticated workspaces remain
               controlled evaluation only. Real PHI and unsupervised clinical use
               are not authorized until release gates are approved.
@@ -59,7 +59,6 @@ export function Colophon() {
 
           <FooterBlock title="Platform">
             <FooterLink href="/sandbox">Open Evidence Lab</FooterLink>
-            <FooterLink href="/register?mode=tester">Create tester account</FooterLink>
             <FooterLink href="/request-access">Request evaluation access</FooterLink>
             <FooterLink href="/login">Sign in</FooterLink>
             <FooterLink href="/about">About the protocol</FooterLink>

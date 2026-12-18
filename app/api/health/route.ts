@@ -9,7 +9,6 @@ function validCronAuthorization(header: string | null, secret: string): boolean 
 }
 
 export async function GET(request: Request) {
-  // Vercel cron pings this every 3 days. Require auth to prevent public probing.
   if (!process.env.CRON_SECRET) {
     console.error('[health] CRON_SECRET is not configured -- cron cannot authenticate');
     return NextResponse.json(
@@ -23,7 +22,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ status: "error", error: "Unauthorized" }, { status: 401 });
   }
 
-  const { error } = await supabaseAdmin.from("profiles").select("id").limit(1);
+  const { error } = await supabaseAdmin.from("profiles").select("id", { head: true }).limit(1);
 
   if (error) {
     return NextResponse.json(

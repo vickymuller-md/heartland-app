@@ -34,9 +34,8 @@ export default async function RequestAccessPage() {
             </h1>
             <p className="mt-6 max-w-md font-editorial text-base leading-relaxed text-muted-foreground">
               Access is extended to practicing clinicians and implementation
-              researchers. Submissions are reviewed against the invitation
-              ledger, and most approved requests receive a single-use
-              registration code within seven business days.
+              researchers. The team reviews each request. If approved, you
+              will receive a personal invitation link by email.
             </p>
 
             <ul className="mt-10 space-y-3 border-t border-grid pt-6 font-editorial text-sm text-muted-foreground">

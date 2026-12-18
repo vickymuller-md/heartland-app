@@ -31,8 +31,8 @@ export function InviteForm() {
             Invite Patient
           </CardTitle>
           <CardDescription>
-            Send an email invitation to a patient. They will receive a link to register
-            and will be automatically linked to your account.
+            Invite a patient at their own email address. After they accept the invitation,
+            check the relationship in Manage Patients.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -55,7 +55,7 @@ export function InviteForm() {
             {state?.success && (
               <div className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-                <span>Invitation sent to {email}. They will receive an email with instructions.</span>
+                <span>The email service accepted the invitation for {email}.</span>
               </div>
             )}
 

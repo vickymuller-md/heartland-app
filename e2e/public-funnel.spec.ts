@@ -25,7 +25,7 @@ test('complete synthetic sandbox opens without an account', async ({ page }) => 
   await expect(page).not.toHaveURL(/\/(login|register)/);
   await expect(page.getByTestId('sandbox-command-center')).toBeVisible();
   await expect(page.getByText('1/9 areas explored')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Create account' })).toHaveAttribute('href', '/register?mode=tester');
+  await expect(page.getByRole('link', { name: 'Request access', exact: true })).toHaveAttribute('href', '/request-access');
   const patient360Cta = page.getByTestId('sandbox-open-patient-360');
   await expect(patient360Cta).toBeVisible();
   await expect(patient360Cta).toBeEnabled();
@@ -50,13 +50,38 @@ test('public guide states bounded privacy and regulatory claims', async ({ page 
   await expect(page.getByText(/does not establish HIPAA readiness or compliance/i)).toBeVisible();
 });
 
-test('tester registration is self-service and authenticator-free', async ({ page }) => {
-  await page.goto('/register?mode=tester');
-  await expect(page.getByRole('heading', { name: 'Create Account' })).toBeVisible();
-  await expect(page.getByText('Test the provider sandbox')).toBeVisible();
-  await expect(page.getByText(/no approval, no authenticator required/i)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start free sandbox' })).toBeVisible();
-  await expect(page.getByRole('radio', { name: /test the provider sandbox/i })).toBeChecked();
+test('all public and legacy registration links lead to the invitation policy', async ({ page }) => {
+  for (const route of ['/register', '/register?mode=tester', '/register?mode=patient&invite_provider=old-link']) {
+    await page.goto(route);
+    await expect(page.getByRole('heading', { name: 'Accounts are by invitation only' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Request professional access' })).toHaveAttribute('href', '/request-access');
+    await expect(page.getByRole('link', { name: /explore the demo/i })).toHaveAttribute('href', '/sandbox');
+    await expect(page.getByRole('link', { name: /sign in to an existing account/i })).toHaveAttribute('href', '/login');
+    await expect(page.locator('form, input[type="password"]')).toHaveCount(0);
+  }
+});
+
+test('an email preview leaves the invite unused and a used link shows how to get a replacement', async ({ page }) => {
+  let verifications = 0;
+  await page.route('**/auth/v1/verify**', async route => {
+    if (route.request().method() === 'POST') {
+      expect(route.request().postDataJSON()).toMatchObject({ type: 'invite', token_hash: 'test-only-invite' });
+      verifications++;
+    }
+    await route.fulfill({ status: 403, json: { error_code: 'otp_expired', msg: 'Email link is invalid or has expired' } });
+  });
+  await page.goto('/confirm/invite#token_hash=test-only-invite');
+  const accept = page.getByRole('button', { name: 'Accept invitation', exact: true });
+  await expect(accept).toBeVisible();
+  expect(verifications).toBe(0);
+  await accept.click();
+  const invitationNotice = page.getByRole('main').getByRole('alert');
+  await expect(invitationNotice).toContainText('expired or has already been used');
+  expect(verifications).toBe(1);
+  await page.goto('/confirm/invite');
+  await accept.click();
+  await expect(invitationNotice).toContainText('Open the full link');
+  expect(verifications).toBe(1);
 });
 
 const publicTools = [

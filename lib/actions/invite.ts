@@ -63,7 +63,7 @@ export async function invitePatient(formData: FormData) {
       .delete()
       .eq("id", link.id)
       .eq("status", "invited");
-    return { error: "Unable to send invitation" };
+    return { error: "Unable to send invitation. Ask the HEARTLAND administrator to arrange delivery." };
   }
 
   revalidatePath("/patients/manage");

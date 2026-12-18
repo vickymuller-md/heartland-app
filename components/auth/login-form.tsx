@@ -61,7 +61,8 @@ export function LoginForm() {
       <CardHeader>
         <CardTitle role="heading" aria-level={1} className="section-title">Sign In</CardTitle>
         <CardDescription>
-          Sandbox testers sign in directly. Real provider workspaces also require an authenticator code.
+          Sign in with your existing account. New accounts require an email invitation.
+          Provider workspaces also require an authenticator code.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -119,11 +120,14 @@ export function LoginForm() {
 
           {/* Links */}
           <p className="text-center text-sm text-muted-foreground">
-            Don&apos;t have an account?{" "}
+            Exploring the app?{" "}
             <Link href="/sandbox" className="font-medium text-primary hover:underline">
-              Start a sandbox
+              Open the public demo
             </Link>
           </p>
+          <Link href="/request-access" className="flex min-h-11 items-center justify-center text-sm font-medium text-primary hover:underline">
+            Request professional access
+          </Link>
         </form>
       </CardContent>
     </Card>

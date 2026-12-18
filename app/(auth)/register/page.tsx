@@ -1,33 +1,27 @@
-import { createClient } from "@/lib/supabase/server";
-import { RegisterForm } from "@/components/auth/register-form";
+import Link from "next/link";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 
-export default async function RegisterPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ invite_provider?: string; mode?: string }>;
-}) {
-  const params = await searchParams;
-  const inviteProviderId = params.invite_provider;
-
-  let inviterName: string | null = null;
-
-  if (inviteProviderId) {
-    const supabase = await createClient();
-    const { data: provider } = await supabase
-      .from("profiles")
-      .select("full_name")
-      .eq("id", inviteProviderId)
-      .eq("role", "provider")
-      .single();
-
-    inviterName = provider?.full_name ?? null;
-  }
-
+export default function RegisterPage() {
   return (
-    <RegisterForm
-      inviteProviderId={inviteProviderId}
-      inviterName={inviterName}
-      initialRole={params.mode === "patient" ? "patient" : "tester"}
-    />
+    <Card>
+      <CardHeader>
+        <h1 className="section-title">Accounts are by invitation only</h1>
+        <CardDescription>
+          Already invited? Open the link in your invitation email to set up your account.
+          Patients can ask their provider for an invitation.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-2">
+        <Link href="/request-access" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+          Request professional access
+        </Link>
+        <Link href="/sandbox" className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 text-sm font-semibold hover:bg-muted">
+          Explore the demo without an account
+        </Link>
+        <Link href="/login" className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-primary hover:underline">
+          Sign in to an existing account
+        </Link>
+      </CardContent>
+    </Card>
   );
 }

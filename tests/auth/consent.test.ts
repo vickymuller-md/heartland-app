@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 
-const registerForm = fs.readFileSync(
-  path.resolve(__dirname, '../../components/auth/register-form.tsx'),
+const consentAcceptance = fs.readFileSync(
+  path.resolve(__dirname, '../../app/(auth)/consent/consent-acceptance.tsx'),
   'utf-8',
 );
 const securityMigration = fs.readFileSync(
@@ -16,14 +16,16 @@ const hardeningMigration = fs.readFileSync(
 );
 
 describe('Informed Consent (AUTH-03)', () => {
-  it('registration form opens a consent dialog before signup', () => {
-    expect(registerForm).toContain('setConsentOpen(true)');
-    expect(registerForm).toContain('<ConsentDialog');
+  it('asks invited users to accept the notice', () => {
+    expect(consentAcceptance).toContain('<ConsentDialog');
+    expect(consentAcceptance).toContain('onAccept={handleAccept}');
+    expect(consentAcceptance).toContain('onCancel={handleCancel}');
   });
 
-  it('only submits consent metadata after the dialog is accepted', () => {
-    expect(registerForm).toContain('await doSignUp({ ...values, consent_accepted: true })');
-    expect(registerForm).toContain('consent_accepted: "true"');
+  it('records consent before continuing and signs out on cancellation', () => {
+    expect(consentAcceptance).toContain('await recordConsent("v1.0", "registration")');
+    expect(consentAcceptance.indexOf('if (!result.success)')).toBeLessThan(consentAcceptance.indexOf('router.replace(nextPath)'));
+    expect(consentAcceptance).toContain('await supabase.auth.signOut()');
   });
 });
 

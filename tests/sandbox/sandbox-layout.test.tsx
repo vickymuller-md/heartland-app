@@ -28,7 +28,7 @@ describe('sandbox layout presentation', () => {
     expect(screen.getByRole('link', { name: /^Heartland Sandbox$/i })).toHaveAttribute('href', '/sandbox');
     const account = within(screen.getByRole('navigation', { name: 'Sandbox account options' }));
     expect(account.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login');
-    expect(account.getByRole('link', { name: 'Create account' })).toHaveAttribute('href', '/register?mode=tester');
+    expect(account.getByRole('link', { name: 'Request access' })).toHaveAttribute('href', '/request-access');
     expect(screen.queryByRole('button', { name: 'Sign Out' })).not.toBeInTheDocument();
   });
 

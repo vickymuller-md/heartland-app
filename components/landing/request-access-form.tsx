@@ -270,10 +270,8 @@ function SubmittedPanel() {
         <span className="font-display italic font-normal text-coral-ink">soon</span>.
       </h2>
       <p className="mt-5 max-w-xl font-editorial text-base leading-relaxed text-muted-foreground">
-        Your request has been queued for manual review. Most approved
-        requests receive an invitation code within seven business days.
-        Implementation pilots or time-sensitive research engagements can be
-        expedited — reply to the confirmation email with context.
+        The team will review your request. If approved, you will receive
+        a personal invitation link at the email address you provided.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-5">
         <Link
