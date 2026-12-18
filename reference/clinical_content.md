@@ -1,6 +1,6 @@
 # HEARTLAND implementation toolkit — application reference
 
-**Working edition for v3.5.0-rc.1.** The operational revisions in §§5.3 and 8 are proposals pending clinical review. Use only for synthetic exercises. The archive identifiers below refer to earlier editions.
+**Working edition for v3.5.0-rc.1.** Sections 5.3 and 8 propose changes to implementation planning. Use fictional cases for these exercises. The archive identifiers below refer to earlier editions.
 
 Source: published Toolkit V3.4.1, Zenodo 10.5281/zenodo.23076249 (`protocol_v341.Rmd` + `tables_v341.R`, October 2026). Predecessor Toolkit V3.4: Zenodo 10.5281/zenodo.23073640, preserved unchanged. This reference incorporates the successor's operational clarifications and is not identical to archived V3.4. Publication does not establish clinical validation or authorize patient use; prototype and local-policy limitations remain in force.
 

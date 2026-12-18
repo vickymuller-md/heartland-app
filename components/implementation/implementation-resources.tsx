@@ -15,7 +15,7 @@ export function ImplementationResources() {
     <nav aria-label="Implementation toolkit resources" className="space-y-3 print:hidden">
       <p className="text-sm">
         <strong>Toolkit {TOOLKIT_CANDIDATE} · Simulation only.</strong>{' '}
-        Clinical review is pending. Files download for local use. The profile comparison opens in a new tab.
+        Files download for local use. The profile comparison opens in a new tab.
       </p>
       <div className="grid gap-2 sm:grid-cols-2">
         {resources.map(([file, title, purpose]) => (

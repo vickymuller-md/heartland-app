@@ -30,6 +30,6 @@ describe('Printed GDMT reference parity', () => {
     expect(container.textContent).not.toContain('$500/month');
     const note = screen.getByText(/toolkit candidate is available/);
     expect(note).toHaveTextContent('v3.5.0-rc.1 toolkit candidate');
-    expect(note).toHaveTextContent('educational simulation only. Clinical review is pending.');
+    expect(note).toHaveTextContent('simulation with fictional cases. This release does not authorize patient care.');
   });
 });

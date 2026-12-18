@@ -27,7 +27,7 @@ export default function PocketCardsPage() {
         <h2 className="font-semibold">Planning an exercise with a regional partner?</h2>
         <p>Use the <a className="underline" href="/resources/heartland-resource-profiles.html">resource profiles for eight functions</a> and
           the <a className="underline" href="/resources/heartland-site-worksheets.pdf" download>blank worksheets (PDF)</a> from
-          toolkit v3.5.0-rc.1. Use fictional cases only. Clinical review is pending.</p>
+          toolkit v3.5.0-rc.1. Use fictional cases only.</p>
         <p>The ten earlier figures below retain their original scope. The oxygen alert on the historical red flags card is under review. Keep it out of patient use.</p>
       </aside>
 

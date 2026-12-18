@@ -20,7 +20,7 @@ describe('exercise and pilot discussion', () => {
     const nav = screen.getByRole('navigation', { name: 'Implementation toolkit resources' });
     expect(within(nav).getAllByRole('link').map((el) => el.getAttribute('href')).sort()).toEqual([...resources].sort());
     expect(nav).toHaveTextContent('v3.5.0-rc.1');
-    expect(nav).toHaveTextContent('Clinical review is pending');
+    expect(nav).toHaveTextContent('Simulation only.');
     expect(screen.getByRole('link', { name: /Tier Selector/ })).toHaveAttribute('target', '_blank');
   });
 

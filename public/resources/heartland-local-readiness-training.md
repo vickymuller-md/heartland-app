@@ -1,6 +1,6 @@
 # HEARTLAND local readiness and training pack
 
-**v3.5.0-rc.1 · 18 December 2026 · Candidate pending clinical review.**
+**v3.5.0-rc.1 · 18 December 2026**
 
 Use the [site and pilot guide](heartland-site-and-pilot.md) to describe local resources and the [printable worksheets](heartland-site-worksheets.pdf) to record exercises. This edition retains the twelve original scenarios and adds a linked rural-to-regional rehearsal. Use the original observer categories and record which steps remain untested.
 

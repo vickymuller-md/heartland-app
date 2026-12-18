@@ -112,8 +112,8 @@ export function ProtocolAssistant() {
       )}
 
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Educational reference only: answers describe the published implementation content, are
-        AI-generated, and may be imperfect — verify against the cited module. Not medical advice,
+        This assistant describes the published implementation materials. Its AI-generated answers
+        may contain errors. Check the cited module. Not medical advice,
         not patient-specific guidance, and never a substitute for clinical judgment.
       </p>
     </section>

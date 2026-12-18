@@ -32,7 +32,7 @@ test('guide text, field boundaries and keyboard focus respect the contrast prefe
   await page.goto('/guide');
   const assistant = page.getByTestId('protocol-assistant');
   const field = assistant.getByRole('textbox');
-  const note = assistant.getByText(/^Educational reference only/);
+  const note = assistant.getByText(/^This assistant describes the published implementation materials/);
   await expect(note).toBeVisible();
   expect(await note.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
 

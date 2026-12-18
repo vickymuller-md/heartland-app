@@ -42,7 +42,7 @@ export default function OfflinePage() {
       <ReloadButton />
       <section aria-labelledby="offline-exercises" className="mt-8 max-w-md rounded-xl border border-slate-200 bg-white p-5 text-left text-sm text-slate-700">
         <h2 id="offline-exercises" className="font-semibold text-slate-950">Team exercises · v3.5.0-rc.1</h2>
-        <p className="mt-2">Use fictional cases only. These files are available after the offline download completes. Clinical review is pending.</p>
+        <p className="mt-2">Use fictional cases only. These files are available after the offline download completes.</p>
         <div className="mt-2 grid gap-x-4 sm:grid-cols-2">
           <a className="py-3 underline" href="/resources/heartland-resource-profiles.html">Resource profiles</a>
           <a className="py-3 underline" href="/resources/heartland-site-worksheets.pdf" download>Blank worksheets (PDF)</a>

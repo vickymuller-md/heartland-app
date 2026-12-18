@@ -1,6 +1,6 @@
 # HEARTLAND | Can this team deliver the proposed workflow?
 
-**HEARTLAND implementation toolkit v3.5.0-rc.1 · 18 December 2026 · Pending clinical review.** Synthetic exercises only. This document provides no authorization for recruitment, patient care, data sharing or billing.
+**HEARTLAND implementation toolkit v3.5.0-rc.1 · 18 December 2026** Synthetic exercises only. This document provides no authorization for recruitment, patient care, data sharing or billing.
 
 **Decision to make.** Which tasks can a rural team cover during a normal week and during an absence? Which require an accepted partner, more time or redesign? Document the evidence before considering a study.
 

@@ -13,7 +13,7 @@ test('printed GDMT reference retains detailed safety tables without horizontal c
   await expect(print).toContainText(/strong CYP3A4/i);
   await expect(print).toContainText('not a bundled price');
   await expect(print).toContainText('v3.5.0-rc.1 toolkit candidate');
-  await expect(print).toContainText('educational simulation only. Clinical review is pending.');
+  await expect(print).toContainText('simulation with fictional cases. This release does not authorize patient care.');
   await expect(print).toContainText('FINEARTS-HF');
   await expect(print).toContainText('ARTS');
 

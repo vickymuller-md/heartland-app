@@ -45,7 +45,7 @@ export function TransitionExercise() {
     <section aria-labelledby="transition-exercise" className="min-w-0 rounded-xl border border-gray-300 bg-white text-sm leading-6 text-gray-800">
       <div ref={printRef} className="space-y-5 p-4 sm:p-6 print:space-y-2 print:p-0 print:text-[10pt] print:leading-normal">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-blue-800">HEARTLAND {TOOLKIT_CANDIDATE} · Simulation only · Clinical review pending</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-800">HEARTLAND {TOOLKIT_CANDIDATE} · Simulation only</p>
           <h3 id="transition-exercise" className="text-xl font-semibold text-gray-950">Rehearse a referral and its return</h3>
           <p>A rural clinic asks a regional team for advice about a medication access problem after discharge.
             Take the sender, receiver and observer roles. Mark only what the team demonstrates. Leave untested steps open.</p>

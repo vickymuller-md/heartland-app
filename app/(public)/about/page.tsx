@@ -225,7 +225,7 @@ export default function AboutPage() {
         <p>
           The public app ({APP_VERSION}) includes{" "}
           <a className="underline" href="/resources/heartland-site-and-pilot.md" download>planning materials from the {TOOLKIT_CANDIDATE} toolkit candidate</a>.
-          Use this candidate for educational simulation only. Clinical review is pending.
+          Use fictional cases for these exercises. This release does not authorize patient care.{" "}
           <a className="underline" href="https://doi.org/10.5281/zenodo.25370937">Cite the rehearsal materials on Zenodo</a>.{" "}
           The archive links below identify the article and earlier editions of the toolkit and software.
         </p>

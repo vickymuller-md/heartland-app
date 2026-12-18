@@ -44,8 +44,8 @@ export function PrintSection() {
         <h1 className="text-xl font-bold">GDMT Optimization Pathway</h1>
         <p className="text-gray-600">
           HEARTLAND Module 2 reference checked September 30, 2026.
-          The {TOOLKIT_CANDIDATE} toolkit candidate is available for educational simulation only.
-          Clinical review is pending.
+          The {TOOLKIT_CANDIDATE} toolkit candidate is available for simulation with fictional cases.
+          This release does not authorize patient care.
         </p>
       </div>
 
