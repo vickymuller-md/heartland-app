@@ -66,6 +66,7 @@ describe('About Page (ABOUT-01)', () => {
     expect(note).toHaveTextContent('v3.5.0-rc.1 toolkit candidate');
     expect(note).toHaveTextContent('educational simulation only. Clinical review is pending.');
     expect(note).toHaveTextContent('earlier editions of the toolkit and software');
+    expect(screen.getByRole('link', { name: 'Cite the rehearsal materials on Zenodo' })).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.25370937');
     expect(screen.getByRole('link', { name: /toolkit candidate/ })).toHaveAttribute('href', '/resources/heartland-site-and-pilot.md');
   });
 
