@@ -1,3 +1,5 @@
+import { TransitionExercise } from './transition-exercise';
+import { ImplementationResources } from './implementation-resources';
 import {
   AUTHORITY_BOUNDARY,
   PHARMACY_PARTICIPATION,
@@ -39,7 +41,10 @@ export function LocalReadinessGuide() {
   return (
     <div className="space-y-4">
       <p>Use this educational preparation pack for synthetic tabletop exercises. Do not enter real patient information. No worksheet or exercise authorizes clinical operation or proves staff competence.</p>
-      <ol className="grid gap-3 sm:grid-cols-2">
+      <TransitionExercise />
+      <h3 className="font-semibold">Take the exercise to a team meeting</h3>
+      <ImplementationResources />
+      <ol aria-label="Preparation steps" className="grid gap-3 sm:grid-cols-2">
         {READINESS_STEPS.map((step, index) => (
           <li key={step.title} className="rounded-xl border border-gray-200 bg-white p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">Step {index + 1}</p>
@@ -49,7 +54,19 @@ export function LocalReadinessGuide() {
         ))}
       </ol>
       <p className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">{RESPECTFUL_ESCALATION}</p>
-      <p><a className="font-medium text-blue-700 underline" href="/resources/heartland-local-readiness-training.md" download>Download the readiness worksheets and 12 synthetic scenarios (Markdown)</a></p>
+      <h3 className="font-semibold">Before a feasibility study</h3>
+      <p>Ask patients, caregivers and the local team what they can sustain. Include community partners,
+        the responsible clinician, regional receiver and executive sponsor. In Tribal settings, involve
+        the relevant leadership in defining governance from the outset.</p>
+      <p>Have two reviewers independently compare the same fictional site and shift. Use the
+        Tier Selector to review resources separately from
+        accepted coverage. Rehearse an unanswered call and an absent specialist. Record which team owns
+        the next task through acceptance, return of the plan and communication.</p>
+      <p>A proposed 90-day feasibility study would require separate site approvals, funding, staffing,
+        consent and data governance. Review gaps weekly and compare workload by role, missed contacts,
+        returned referrals and participant feedback monthly. Pause affected work for critical safety gaps.
+        Consider extending to 12 months in total only after reviewing the prespecified criteria.
+        This design cannot establish clinical effectiveness or validate the risk score.</p>
       <p className="text-sm">The pack includes a role matrix, coverage plan, paper logs, a huddle agenda, competency observations and remediation. Separate ambulatory-entry validation, institution-specific policies and a patient pilot remain outside this release.</p>
     </div>
   );

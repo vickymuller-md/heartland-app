@@ -1,8 +1,8 @@
 /**
  * Remote Monitoring — Clinical Constants
  *
- * ALL data sourced from reference/clinical_content.md Module 5.
- * Every value character-for-character from protocol v3.3.
+ * Clinical source: reference/clinical_content.md Module 5.
+ * Payment policy sources are linked below. Review for each service year.
  */
 
 import type {
@@ -108,12 +108,35 @@ export const BILLING_CODES: BillingCode[] = [
     code: '98975-98986',
     description: 'Remote therapeutic monitoring code family (expanded in CY2026)',
     verification:
-      'Do not substitute RTM for RPM; verify modality, data, and payer policy. 98978 and 98986 carry no physician fee schedule payment.',
+      'Do not substitute RTM for RPM. Verify the specific service, device, data and payer rules. For status C, ask the Medicare Administrative Contractor about local pricing.',
   },
 ];
 
 export const CMS_2026_PFS_URL =
   'https://www.cms.gov/medicare/payment/fee-schedules/physician/federal-regulation-notices/cms-1832-f';
+
+export const CMS_2027_PFS_URL =
+  'https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule';
+
+export const MONITORING_POLICY = {
+  device:
+    'Medicare remote physiologic monitoring (RPM) requires a qualifying connected device and automatic transmission. A paper diary, a phone call or manual entry alone cannot establish eligibility.',
+  overlap:
+    'RHCs and FQHCs should verify each service and any overlapping time or activities. Check advanced primary care management (APCM) requirements separately before including it.',
+  funding:
+    'Budget first with no incremental collections. Include training, devices, connectivity, staff time and backup coverage. Track amounts billed, allowed, denied and collected separately.',
+  nextYear:
+    'For CY2027, Medicare revises payment calculations and requires a separately reportable initiating visit when starting RPM or remote therapeutic monitoring (RTM). RTM is limited to established patients.',
+} as const;
+
+export const MONITORING_SOURCES = [
+  { label: 'CMS RPM device requirements', url: 'https://www.cms.gov/medicare/coverage/telehealth/remote-patient-monitoring' },
+  { label: 'CMS monitoring codes, Tables 5 and 6', url: 'https://www.cms.gov/medicare/payment/fee-schedules/physician-fee-schedule/care-management/transitional-care-management-services' },
+  { label: 'CMS payment status indicators', url: 'https://www.cms.gov/help/status-indicators' },
+  { label: 'CMS rural clinic and health center services', url: 'https://www.cms.gov/files/document/r13600bp.pdf#page=16' },
+  { label: 'CMS CY 2026 Physician Fee Schedule', url: CMS_2026_PFS_URL },
+  { label: 'CMS CY 2027 Physician Fee Schedule', url: CMS_2027_PFS_URL },
+] as const;
 
 // ==========================================================================
 // TIM-HF2 Evidence — Section 5.1
@@ -129,9 +152,9 @@ export const TIM_HF2_EVIDENCE: TimHf2Evidence = {
       result: 'HR 0.70 (95% CI 0.50-0.96) \u2014 30% lower all-cause death',
     },
     {
-      // Source: "Days lost to hospitalization | 4.88% vs 6.64%"
-      outcome: 'Days lost to hospitalization',
-      result: '4.88% vs 6.64%',
+      // TIM-HF2 primary endpoint, PMID 30153985.
+      outcome: 'Days lost to unplanned CV admission or all-cause death (primary endpoint)',
+      result: '4.88% vs 6.64% of days per year (remote management vs usual care)',
     },
     {
       // Prespecified 2025 analysis (Lancet Reg Health Eur): benefit rose with travel distance to the cardiologist.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { APP_VERSION } from "@/lib/app-version";
+import { APP_ARCHIVE_VERSION } from "@/lib/app-version";
 
 const FLOW_STEPS = [
   {
@@ -173,7 +173,7 @@ export function AutomationEvidence() {
         </div>
 
         <div className="mt-14">
-          <p className="text-sm font-semibold text-signal">Published release · {APP_VERSION}</p>
+          <p className="text-sm font-semibold text-signal">Published release · {APP_ARCHIVE_VERSION}</p>
           <h3 className="mt-3 text-2xl font-semibold text-cool">Choose what to explore.</h3>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-cool/80">These capabilities do not guarantee that every mode is currently enabled. Public interactions are synthetic; capacity and safety controls apply. See the separate audio-release and implementation states below.</p>
         </div>

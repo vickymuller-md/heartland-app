@@ -1,14 +1,18 @@
-import { spawnSync } from "child_process";
 import crypto from "crypto";
 import { readdirSync, readFileSync } from "fs";
 import path from "path";
 import withSerwistInit from "@serwist/next";
 import type { NextConfig } from "next";
 
-const revision =
-  spawnSync("git", ["rev-parse", "HEAD"], { encoding: "utf-8" })
-    .stdout?.trim()
-    .slice(0, 7) ?? crypto.randomUUID();
+// CLI deployments can lack a Git checkout. Hash each document's sources and
+// invalidate its references to build-specific Next.js chunks on redeploy.
+function documentRevision(...sources: string[]) {
+  const hash = crypto.createHash("sha256").update(process.env.VERCEL_DEPLOYMENT_ID || "");
+  for (const source of ["app/layout.tsx", "app/globals.css", ...sources]) {
+    hash.update(readFileSync(path.join(process.cwd(), source)));
+  }
+  return hash.digest("hex");
+}
 
 // additionalPrecacheEntries replaces Serwist's public/ scan, so the pocket
 // cards must be listed explicitly to stay available offline. Revisions are
@@ -26,6 +30,17 @@ const pocketCardEntries = readdirSync(figuresDir)
       .slice(0, 16),
   }));
 
+// The session proxy and worker share an exact list. Never enumerate public/resources.
+const resourcePaths: string[] = JSON.parse(
+  readFileSync(path.join(process.cwd(), "lib/implementation/resources.json"), "utf8"),
+);
+const resourceEntries = resourcePaths.map((url) => ({
+  url,
+  revision: crypto.createHash("sha256")
+    .update(readFileSync(path.join(process.cwd(), "public", url)))
+    .digest("hex"),
+}));
+
 const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
   swDest: "public/sw.js",
@@ -35,9 +50,10 @@ const withSerwist = withSerwistInit({
   additionalPrecacheEntries: [
     // The home URL can redirect authenticated users to private workspaces.
     // Precache only invariant public documents, never role-dependent pages.
-    { url: "/~offline", revision },
-    { url: "/downtime", revision },
+    { url: "/~offline", revision: documentRevision("app/~offline/page.tsx", "app/~offline/reload-button.tsx") },
+    { url: "/downtime", revision: documentRevision("app/(public)/layout.tsx", "app/(public)/downtime/page.tsx") },
     ...pocketCardEntries,
+    ...resourceEntries,
   ],
 });
 

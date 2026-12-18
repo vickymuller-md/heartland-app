@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { ASM_MODEL_URL, ASM_SCOPE } from "@/lib/tier-selector/constants";
 import { ProviderPageDisclaimer } from "@/components/disclaimers/provider-page-disclaimer";
-import { APP_ARCHIVE_DOI, APP_ARCHIVE_VERSION } from "@/lib/app-version";
+import { TOOLKIT_CANDIDATE } from "@/components/implementation/implementation-resources";
+import { APP_ARCHIVE_DOI, APP_ARCHIVE_VERSION, APP_VERSION } from "@/lib/app-version";
 
 export const metadata: Metadata = {
   title: "About - HEARTLAND Protocol",
@@ -16,7 +18,7 @@ const MODULES = [
   ["Remote monitoring", "Compare digital and analog workflow options by connectivity and literacy, with a billing reference. Telephone reports are not equivalent to connected-device measurements."],
   ["Comorbidity care", "Inspect Cardio-Kidney-Metabolic staging, quality metrics and contextual prompts for diabetes, CKD, AF and obesity using fictional cases."],
   ["Primary-care linkage", "Map roles, triggers and shared documentation between discharge and longitudinal primary care. A recorded assignment does not confirm delivery or follow-up."],
-  ["Implementation tier", "Explore Tier 1 / 2 / 3 resource profiles and planning checklists. A tier is not authorization to activate a clinical service."],
+  ["Implementation tier", "Compare self-reported resources across eight domains. Check local or accepted partner coverage separately and record unknowns and gaps. No facility designation establishes readiness."],
 ] as const;
 
 export default function AboutPage() {
@@ -51,12 +53,9 @@ export default function AboutPage() {
           evidence — it is a failure of implementation and access.
         </p>
         <p>
-          The HEARTLAND Protocol addresses this gap. Published as a peer-reviewed
-          Technical Report in Cureus (Springer Nature) and indexed in PubMed,
-          PubMed Central, Scopus, and Google Scholar, it is the only published
-          implementation protocol specifically designed for primary care-led
-          heart failure management in rural U.S. settings, as confirmed by a
-          structured PubMed search.
+          The published technical report describes the HEARTLAND implementation toolkit.
+          A proposed feasibility study would examine whether rural teams and regional partners
+          can sustain follow-up and handoffs. No pilot results are claimed.
         </p>
       </section>
 
@@ -109,8 +108,8 @@ export default function AboutPage() {
             heart failure providers
           </li>
           <li>
-            Quality improvement teams at hospitals seeking CMS Ambulatory
-            Specialty Model (ASM) compliance
+            Quality improvement teams coordinating rural heart failure care
+            with regional specialists
           </li>
           <li>
             Rural health administrators evaluating implementation frameworks for
@@ -210,42 +209,24 @@ export default function AboutPage() {
         </p>
       </section>
 
-      {/* ---------- Federal Alignment ---------- */}
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold">Federal Alignment</h2>
-        <p>
-          The HEARTLAND Protocol is directly aligned with federal programs
-          addressing rural cardiovascular care:
-        </p>
-        <ul className="list-disc list-inside space-y-2 ml-2">
-          <li>
-            <strong>Rural Health Transformation Program</strong> (Public Law
-            119-21): $50 billion over five years (FY2026-2030) for rural health
-            infrastructure, including chronic disease management tools
-          </li>
-          <li>
-            <strong>CMS Ambulatory Specialty Model</strong> (ASM): Mandatory
-            value-based payment for heart failure affecting ~8,600 physicians
-            beginning January 2027
-          </li>
-          <li>
-            <strong>Million Hearts 2027</strong>: CDC-CMS initiative targeting 1
-            million prevented cardiovascular events
-          </li>
-          <li>
-            <strong>Hospital Readmissions Reduction Program</strong> (HRRP):
-            $1.9 billion in cumulative penalties — the HEARTLAND Protocol&apos;s
-            discharge and titration modules directly target readmission reduction
-          </li>
-        </ul>
+        <h2 className="text-2xl font-semibold">Coordination with regional specialists</h2>
+        <p>Two facilities with the same designation may have very different hours, staffing and referral options.
+          At a Rural Emergency Hospital, map emergency, observation and available outpatient services.
+          Confirm the accepting team for transfers and follow-up instead of assuming an acute inpatient unit.</p>
+        <p>{ASM_SCOPE}{" "}
+          <a className="underline" href={ASM_MODEL_URL}>Check CMS participation criteria</a>.
+          Verify coordination duties with the selected specialist for the year in question.</p>
       </section>
 
       {/* ---------- Open Access ---------- */}
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Open Access</h2>
         <p>
-          The article, the Implementation Toolkit and this app are separate,
-          freely available works with their own identifiers:
+          The public app ({APP_VERSION}) includes{" "}
+          <a className="underline" href="/resources/heartland-site-and-pilot.md" download>planning materials from the {TOOLKIT_CANDIDATE} toolkit candidate</a>.
+          Use this candidate for educational simulation only. Clinical review is pending.
+          The archive links below identify the article and earlier editions of the toolkit and software.
         </p>
         <ul className="list-disc list-inside space-y-2 ml-2">
           <li>

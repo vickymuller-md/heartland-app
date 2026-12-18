@@ -24,8 +24,8 @@ export function assignTrack(assessment: TrackAssessment): TrackRecommendation {
       track: 'track-a',
       label: 'Track A (Digital)',
       rationale: reliableTelephone
-        ? 'Patient has smartphone connectivity, is comfortable with apps, and has reliable telephone access. Full digital monitoring with app-based daily entry, automated alerts, and video visits.'
-        : 'Patient has smartphone connectivity and is comfortable with apps. Digital monitoring with app-based daily entry and automated alerts. Telephone backup not available but not required for Track A.',
+        ? 'Patient has smartphone connectivity, is comfortable with apps, and has reliable telephone access. Verify human review of app entries and alerts, plus a working fallback for outages.'
+        : 'Patient has smartphone connectivity and is comfortable with apps. Telephone backup is unavailable. Confirm an alternative route for outages and missed contacts before relying on digital monitoring.',
     };
   }
 

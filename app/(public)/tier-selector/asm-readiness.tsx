@@ -8,7 +8,12 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ASM_READINESS_ITEMS } from "@/lib/tier-selector/constants";
+import {
+  ASM_MODEL_URL,
+  ASM_PLANNING_NOTE,
+  ASM_READINESS_ITEMS,
+  ASM_SCOPE,
+} from "@/lib/tier-selector/constants";
 
 export function ASMReadiness() {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
@@ -22,13 +27,14 @@ export function ASMReadiness() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Value-Based Payment Preparation (ASM 2027)</CardTitle>
+        <CardTitle>Local planning and the CMS Ambulatory Specialty Model</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground">
-          The Accountable Care Model for heart failure (ASM 2027) will require
-          participating facilities to meet quality benchmarks. Prepare your
-          facility by addressing these readiness items.
+          {ASM_SCOPE}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          {ASM_PLANNING_NOTE}
         </p>
 
         <p className="text-xs text-muted-foreground">
@@ -42,6 +48,7 @@ export function ASMReadiness() {
               className="flex items-start gap-3 rounded-lg border border-gray-200 p-3"
             >
               <Checkbox
+                aria-label={item.label}
                 checked={checked[item.id] || false}
                 onCheckedChange={() => toggleItem(item.id)}
                 className="mt-0.5"
@@ -59,12 +66,12 @@ export function ASMReadiness() {
         <p className="text-xs text-muted-foreground">
           For more information, visit the{" "}
           <a
-            href="https://innovation.cms.gov"
+            href={ASM_MODEL_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-600 underline hover:text-blue-800"
           >
-            CMS Innovation Center
+            CMS Ambulatory Specialty Model page
           </a>
           .
         </p>

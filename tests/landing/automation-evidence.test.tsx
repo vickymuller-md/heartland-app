@@ -25,7 +25,7 @@ describe("landing evidence walkthrough", () => {
     const footer = within(container.querySelector("footer")!);
     expect(footer.getByRole("link", { name: "Implementation Toolkit · v3.4.1" })).toHaveAttribute("href", "https://doi.org/10.5281/zenodo.23076249");
     expect(footer.getByRole("link", { name: `App software archive · ${APP_ARCHIVE_VERSION}` })).toHaveAttribute("href", `https://doi.org/${APP_ARCHIVE_DOI}`);
-    expect(footer.getByText(/tester registration may collect account contact information/)).toBeVisible();
+    expect(footer.getByText(/access requests may collect account contact information/i)).toBeVisible();
     expect(container.querySelector('a[href="https://doi.org/10.5281/zenodo.19101219"]')).toBeNull();
   });
 
@@ -73,7 +73,7 @@ describe("landing evidence walkthrough", () => {
 
   it("keeps archive, simulation and deployment labels outside disclosures", () => {
     render(<AutomationEvidence />);
-    for (const label of [`Published release · ${APP_VERSION}`, "Synthetic walkthrough · No clinical care", "Recorded deployment checkpoint · 30 September 2026", "Deployment expansion · Controlled evaluation only"]) {
+    for (const label of [`Published release · ${APP_ARCHIVE_VERSION}`, "Synthetic walkthrough · No clinical care", "Recorded deployment checkpoint · 30 September 2026", "Deployment expansion · Controlled evaluation only"]) {
       const element = screen.getByText(label);
       expect(element).toBeVisible();
       expect(element.closest("details")).toBeNull();
@@ -170,7 +170,7 @@ describe("composed public home", () => {
     expect(within(modules).getAllByRole("heading", { level: 3 })).toHaveLength(8);
     expect(within(screen.getByTestId("published-capabilities")).getAllByRole("article")).toHaveLength(9);
     expect(container.querySelectorAll("details")).toHaveLength(5);
-    for (const label of [`Published release · ${APP_VERSION}`, "Synthetic walkthrough · No clinical care", "Deployment expansion · Controlled evaluation only"]) {
+    for (const label of [`Published release · ${APP_ARCHIVE_VERSION}`, "Synthetic walkthrough · No clinical care", "Deployment expansion · Controlled evaluation only"]) {
       expect(screen.getByText(label).closest("details")).toBeNull();
     }
   });
@@ -228,9 +228,10 @@ describe("composed public home", () => {
       expect(container.querySelector(`[data-landing-cta="${id}"]`)).toHaveAttribute("href", "/sandbox");
     }
     const footer = within(container.querySelector("footer")!);
-    for (const href of ["/sandbox", "/request-access", "/login", "/register?mode=tester", "/about"]) {
+    for (const href of ["/sandbox", "/request-access", "/login", "/about"]) {
       expect(footer.getAllByRole("link").some(link => link.getAttribute("href") === href)).toBe(true);
     }
+    expect(footer.queryByRole("link", { name: /create.*account/i })).not.toBeInTheDocument();
     const network = screen.getByRole("navigation", { name: "HEARTLAND network" });
     expect(within(network).getAllByRole("link").map(link => link.getAttribute("href"))).toEqual([
       "https://heartlandprotocol.org", "https://app.heartlandprotocol.org", "https://scoring.heartlandprotocol.org", "https://guide.heartlandprotocol.org", "https://atlas.heartlandprotocol.org", "https://redcap.heartlandprotocol.org", "https://synthetic.heartlandprotocol.org", "https://fhir.heartlandprotocol.org",

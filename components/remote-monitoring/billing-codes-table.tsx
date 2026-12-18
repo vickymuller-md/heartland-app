@@ -7,7 +7,7 @@ import {
   TableRow,
   TableCell,
 } from '@/components/ui/table';
-import { BILLING_CODES, CMS_2026_PFS_URL } from '@/lib/remote-monitoring/constants';
+import { BILLING_CODES, MONITORING_POLICY, MONITORING_SOURCES } from '@/lib/remote-monitoring/constants';
 
 export function BillingCodesTable() {
   return (
@@ -16,6 +16,10 @@ export function BillingCodesTable() {
         <CardTitle>Remote Monitoring Billing Navigation</CardTitle>
       </CardHeader>
       <CardContent>
+        <p className="mb-3 text-sm">
+          CY2026 code examples. Verify the date of service, billing professional, consent,
+          documentation, supervision and payer rules before considering a claim.
+        </p>
         <Table scrollLabel="Monitoring billing reference">
           <TableHeader>
             <TableRow>
@@ -39,14 +43,21 @@ export function BillingCodesTable() {
 
         <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
           <p className="font-medium">Reference only — not a billing eligibility determination.</p>
-          <p className="mt-1">
-            Patient-entered HEARTLAND data does not by itself establish RPM eligibility. Verify current CMS descriptors,
-            connected-device and automatic-transmission requirements, supervision, time, consent, documentation, and payer policy.
-          </p>
-          <a href={CMS_2026_PFS_URL} target="_blank" rel="noreferrer" className="mt-2 inline-block underline">
-            CMS CY 2026 Physician Fee Schedule
-          </a>
+          <p className="mt-2">{MONITORING_POLICY.device}</p>
+          <p className="mt-2">{MONITORING_POLICY.overlap}</p>
+          <p className="mt-2">{MONITORING_POLICY.nextYear}</p>
+          <p className="mt-2">{MONITORING_POLICY.funding}</p>
         </div>
+        <details className="mt-3 text-sm">
+          <summary className="cursor-pointer font-medium">CMS sources reviewed December 18, 2026</summary>
+          <ul className="mt-2 space-y-1">
+            {MONITORING_SOURCES.map(({ label, url }) => (
+              <li key={url}>
+                <a href={url} target="_blank" rel="noreferrer" className="underline">{label}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </CardContent>
     </Card>
   );

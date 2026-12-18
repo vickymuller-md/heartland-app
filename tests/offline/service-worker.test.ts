@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import crypto from 'node:crypto';
 import fs from 'fs';
 import path from 'path';
 import vm from 'node:vm';
@@ -13,6 +14,11 @@ const nextConfig = fs.readFileSync(
   path.resolve(__dirname, '../../next.config.ts'),
   'utf-8',
 );
+
+// Capture the real precache entries without launching webpack.
+vi.mock('@serwist/next', () => ({
+  default: (options: unknown) => () => options,
+}));
 
 type MatchContext = {
   request: { method: string; mode: string; destination: string };
@@ -122,9 +128,33 @@ describe('PWA navigation routing', () => {
 });
 
 describe('PWA Cache Security', () => {
+  it('versions offline documents by their own sources even without Git or a deployment ID', async () => {
+    vi.stubEnv('VERCEL_DEPLOYMENT_ID', undefined);
+    try {
+      const { default: config } = await import('../../next.config');
+      const { additionalPrecacheEntries } = config as unknown as {
+        additionalPrecacheEntries: { url: string; revision: string }[];
+      };
+      const docs = {
+        '/~offline': ['app/~offline/page.tsx', 'app/~offline/reload-button.tsx'],
+        '/downtime': ['app/(public)/layout.tsx', 'app/(public)/downtime/page.tsx'],
+      };
+      for (const [url, files] of Object.entries(docs)) {
+        const hash = crypto.createHash('sha256');
+        for (const file of ['app/layout.tsx', 'app/globals.css', ...files]) {
+          hash.update(fs.readFileSync(path.resolve(__dirname, '../..', file)));
+        }
+        expect(additionalPrecacheEntries.find(entry => entry.url === url)?.revision).toBe(hash.digest('hex'));
+      }
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('precaches only invariant public documents, never the role-dependent home URL', () => {
     const source = ts.createSourceFile('next.config.ts', nextConfig, ts.ScriptTarget.Latest, true);
     const urls: string[] = [];
+    const spreads: string[] = [];
     let manifestFound = false;
     function visit(node: ts.Node) {
       if (ts.isPropertyAssignment(node) && node.name.getText(source) === 'additionalPrecacheEntries') {
@@ -133,7 +163,7 @@ describe('PWA Cache Security', () => {
         if (!ts.isArrayLiteralExpression(node.initializer)) return;
         for (const item of node.initializer.elements) {
           if (ts.isSpreadElement(item)) {
-            expect(item.expression.getText(source)).toBe('pocketCardEntries');
+            spreads.push(item.expression.getText(source));
             continue;
           }
           expect(ts.isObjectLiteralExpression(item)).toBe(true);
@@ -147,6 +177,10 @@ describe('PWA Cache Security', () => {
     }
     visit(source);
     expect(manifestFound).toBe(true);
+    expect(spreads).toEqual(['pocketCardEntries', 'resourceEntries']);
+    expect(nextConfig).toContain('lib/implementation/resources.json');
+    expect(nextConfig).toContain('resourcePaths.map((url)');
+    expect(nextConfig).toContain('createHash("sha256")');
     expect(urls.sort()).toEqual(['/downtime', '/~offline']);
   });
 

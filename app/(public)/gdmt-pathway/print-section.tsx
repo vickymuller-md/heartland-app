@@ -11,6 +11,7 @@ import { FinerenoneGuide } from '@/components/gdmt/finerenone-guide';
 import { MraReference } from '@/components/gdmt/mra-reference';
 import { SafetyGateCard } from '@/components/gdmt/safety-gate-card';
 import { GenericBridge } from '@/components/gdmt/generic-bridge';
+import { TOOLKIT_CANDIDATE } from '@/components/implementation/implementation-resources';
 
 function MedicationTable({
   medications,
@@ -43,7 +44,8 @@ export function PrintSection() {
         <h1 className="text-xl font-bold">GDMT Optimization Pathway</h1>
         <p className="text-gray-600">
           HEARTLAND Module 2 reference checked September 30, 2026.
-          Toolkit V3.4 remains a candidate, not a published or clinically approved release.
+          The {TOOLKIT_CANDIDATE} toolkit candidate is available for educational simulation only.
+          Clinical review is pending.
         </p>
       </div>
 

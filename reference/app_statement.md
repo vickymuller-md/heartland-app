@@ -23,7 +23,7 @@ A clinical implementation companion for primary care-led heart failure managemen
 
 ### The Solution (1 paragraph)
 
-The HEARTLAND Protocol is an eight-module clinical implementation toolkit that translates cardiology guidelines into operational workflows for non-specialist providers. It is designed for physicians, nurse practitioners, and physician assistants managing heart failure in settings where no cardiologist is available. The protocol features three implementation tiers (Minimal, Standard, Advanced) accommodating resource variability from severely constrained Critical Access Hospitals to well-resourced regional centers, and a dual-track execution system (Digital and Analog) ensuring that connectivity limitations do not become barriers to evidence-based care.
+The eight-module HEARTLAND implementation toolkit supports planning for primary care-led heart failure workflows. Each site reviews staffing, protected time, patient access, local services and accepted regional support for each shift. The three resource profiles describe delivery options. A facility designation alone cannot establish a profile. Both digital and telephone or paper routes require accountable coverage.
 
 ---
 
@@ -35,23 +35,23 @@ Heart failure affects over 6.7 million Americans and causes more than 1 million 
 
 Despite strong clinical evidence for guideline-directed medical therapy (GDMT), fewer than 20% of eligible patients receive all four recommended medication classes simultaneously, and fewer than 1% achieve target doses across all agents. This is not a failure of evidence — it is a failure of implementation and access.
 
-The HEARTLAND Protocol addresses this gap. Published as a peer-reviewed Technical Report in Cureus (Springer Nature) and indexed in PubMed, PubMed Central, Scopus, and Google Scholar, it is the only published implementation protocol specifically designed for primary care-led heart failure management in rural U.S. settings, as confirmed by a structured PubMed search.
+The published technical report describes the proposed framework. A prospective feasibility study would assess whether the workflow and its regional referral links can be sustained. The app provides no evidence of adoption, staff savings or clinical outcomes.
 
 ### What This App Does
 
 This app translates the eight HEARTLAND Protocol modules into interactive implementation-support tools:
 
-1. **Risk Stratification Calculator** — Calculate the HEARTLAND Risk Score using 10 variables including distance to cardiology care and social support, generating a risk tier (Low/Moderate/High) with recommended monitoring intensity and care pathways.
+1. **Risk Stratification Calculator** — Explore a proposed 10-criterion score from 0 to 18 using complete fictional inputs. The low, moderate and high risk ranges are separate from facility resource tiers. Predictive validity remains untested.
 
 2. **GDMT Optimization Pathway** — Interactive decision tree for HFrEF (quadruple therapy) and HFpEF (evolving evidence), with starting doses, target doses, safety gates, and the evidence labeling system that distinguishes established, emerging, and pragmatic recommendations.
 
 3. **Telephone Titration Checklist** — Step-by-step guided workflow for phone-based medication adjustment, adapted from the Hozho Trial methodology that demonstrated a 53% absolute increase in GDMT class addition using voice telephone calls in rural Navajo Nation.
 
-4. **Remote Monitoring Track Assignment** — Assess patient capability and assign Digital (Track A) or Analog (Track B) monitoring pathways, with alert thresholds and RPM billing code reference for financial sustainability.
+4. **Remote Monitoring Track Assignment** — Rehearse digital and analog pathways, clinician review, escalation and backup. Verify payer rules for the date of service. Manual records alone cannot establish Medicare RPM eligibility. Start planning without incremental collections.
 
-5. **Generic Bridge Calculator** — Demonstrate how foundational heart failure therapy can be initiated with generic medications, ensuring no patient remains untreated due to cost while optimal agents are pursued. As of the Walmart $4/$9 generic list effective March 2025, these drugs run about $5–$9 each per month, roughly $28–$36/month for the set. Carvedilol is not on that list, and the set does not include an SGLT2 inhibitor. Prices change and require independent verification.
+5. **Generic Bridge Calculator** — Explore affordability barriers, local options and assistance programs. Eligibility and current prices require verification. A bridge leaves any missing indicated class unresolved.
 
-6. **Implementation Tier Selector** — Questionnaire-based assessment of facility resources, staffing, and technology to recommend Tier 1 (Minimal), Tier 2 (Standard), or Tier 3 (Advanced) implementation, with customized checklists for each tier.
+6. **Implementation Tier Selector** — Compare self-reported resources across eight domains. The lowest selected level sets the profile only when all eight are supplied. For each domain review local provision, a partner who has accepted the task, a known gap or an unverified arrangement. Record the evidence source, primary and backup in a synthetic exercise and print open items. No site readiness or staffing authorization is inferred.
 
 7. **Pocket Card Library** — Digital versions of all clinical reference tools: GDMT Quick Reference, Red Flags Alert Card, Patient Daily Monitoring Diary, Track Assignment Form, Financial Navigation Tracker, Risk Score Reference, Implementation Tiers Summary, SBAR Handoff Template, Teach-Back Checklist, and Comorbidity Quick Reference.
 
@@ -61,7 +61,7 @@ This app is designed for **healthcare professionals** managing heart failure in 
 
 - Primary care physicians in rural clinics and Critical Access Hospitals
 - Nurse practitioners and physician assistants serving as frontline heart failure providers
-- Quality improvement teams at hospitals seeking CMS Ambulatory Specialty Model (ASM) compliance
+- Quality improvement teams coordinating follow-up with regional partners
 - Rural health administrators evaluating implementation frameworks for RHT Program funding
 - Medical educators developing training materials for non-specialist providers in cardiology deserts
 
@@ -79,21 +79,22 @@ The protocol integrates evidence from landmark clinical trials:
 | STRONG-HF (Lancet 2022) | Rapid GDMT up-titration effective, with more non-serious adverse events | Module 8: Clinician-selected intensive optimization with close monitoring |
 | TIM-HF2 (Lancet 2018) | 30% lower all-cause death (HR 0.70, 0.50–0.96), a secondary endpoint in a German trial; benefit greatest at longer travel distances | Module 5: Remote Monitoring |
 
-### Federal Alignment
+### Rural service coordination
 
-The HEARTLAND Protocol is directly aligned with federal programs addressing rural cardiovascular care:
+For a Rural Emergency Hospital, verify emergency, observation and available outpatient transition routes and who accepts transfers. Do not assume acute inpatient capacity. Record ownership through referral, acceptance, return of the plan and communication with the patient or caregiver.
 
-- **Rural Health Transformation Program** (Public Law 119-21): $50 billion over five years (FY2026-2030) for rural health infrastructure, including chronic disease management tools
-- **CMS Ambulatory Specialty Model** (ASM): Mandatory value-based payment for heart failure affecting ~8,600 physicians beginning January 2027
-- **Million Hearts 2027**: CDC-CMS initiative targeting 1 million prevented cardiovascular events
-- **Hospital Readmissions Reduction Program** (HRRP): $1.9 billion in cumulative penalties — the HEARTLAND Protocol's discharge and titration modules directly target readmission reduction
+The [CMS Ambulatory Specialty Model](https://www.cms.gov/priorities/innovation/innovation-models/asm) runs from January 2027 through December 2031. For heart failure, CMS selects cardiologists in specified areas caring for Original Medicare beneficiaries. Check actual participation, exceptions and coordination responsibilities for the year. HEARTLAND use confers no enrollment or payment eligibility.
+
+### Feasibility planning
+
+Begin with a synthetic exercise. Before any activation, agree on the eligible population, partner roles, protected time, consent, safety escalation, local approvals, data governance and funding. A proposed 90-day evaluation could compare independent resource assessments, task completion, staffing, costs and feedback. Consider extension up to 12 months in total only after review against prespecified criteria. Clinical outcomes and risk-score validation require separate studies.
 
 ### Open Access
 
 The HEARTLAND Protocol is freely available:
 
 - **Published article**: Cureus (Springer Nature) — peer-reviewed, indexed in PubMed/PMC/Scopus
-- **Zenodo**: DOI 10.5281/zenodo.19101219
+- **Archived editions**: Use the release-specific Toolkit and app records identified on the About page. A working candidate has no corresponding archive until separately released.
 - **OSF**: DOI 10.17605/OSF.IO/YUSGH
 - **Systematic Reviews**: Three complementary reviews registered in PROSPERO with preprints on medRxiv
 

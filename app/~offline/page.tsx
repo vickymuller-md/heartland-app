@@ -40,6 +40,19 @@ export default function OfflinePage() {
 
       <a href="/downtime" className="my-3 inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 font-semibold text-slate-900">Open the offline playbook</a>
       <ReloadButton />
+      <section aria-labelledby="offline-exercises" className="mt-8 max-w-md rounded-xl border border-slate-200 bg-white p-5 text-left text-sm text-slate-700">
+        <h2 id="offline-exercises" className="font-semibold text-slate-950">Team exercises · v3.5.0-rc.1</h2>
+        <p className="mt-2">Use fictional cases only. These files are available after the offline download completes. Clinical review is pending.</p>
+        <div className="mt-2 grid gap-x-4 sm:grid-cols-2">
+          <a className="py-3 underline" href="/resources/heartland-resource-profiles.html">Resource profiles</a>
+          <a className="py-3 underline" href="/resources/heartland-site-worksheets.pdf" download>Blank worksheets (PDF)</a>
+          <a className="py-3 underline" href="/resources/heartland-site-and-pilot.md" download>Site exercise (MD)</a>
+          <a className="py-3 underline" href="/resources/heartland-workload.xlsx" download>Staffing model (XLSX)</a>
+          <a className="py-3 underline" href="/resources/heartland-local-readiness-training.md" download>12 scenarios (MD)</a>
+          <a className="py-3 underline" href="/resources/heartland-overview.pdf" download>Overview (PDF)</a>
+          <a className="py-3 underline" href="/resources/heartland-protocol.pdf" download>Protocol draft (PDF)</a>
+        </div>
+      </section>
 
       <footer className="mt-12 max-w-md border-t border-gray-200 pt-4">
         <p className="text-xs text-gray-600">

@@ -22,12 +22,14 @@ describe('Printed GDMT reference parity', () => {
     expect(screen.getByText(SAFETY_GATE_SCOPE)).toBeInTheDocument();
   });
 
-  it('prints individualized sodium, dated prices and the unpublished candidate boundary', () => {
+  it('prints individualized sodium, dated prices and the educational candidate boundary', () => {
     const { container } = render(<PrintSection />);
     expect(screen.getByText(/not a universal prescription/)).toBeInTheDocument();
     expect(screen.getByText(GENERIC_BRIDGE_PRICE_NOTE)).toBeInTheDocument();
     expect(container.textContent).not.toContain('~$15');
     expect(container.textContent).not.toContain('$500/month');
-    expect(screen.getByText(/not a published or clinically approved release/)).toBeInTheDocument();
+    const note = screen.getByText(/toolkit candidate is available/);
+    expect(note).toHaveTextContent('v3.5.0-rc.1 toolkit candidate');
+    expect(note).toHaveTextContent('educational simulation only. Clinical review is pending.');
   });
 });

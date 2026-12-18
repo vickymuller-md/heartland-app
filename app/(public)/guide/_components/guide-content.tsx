@@ -6,6 +6,8 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import { ProtocolAssistant } from './protocol-assistant';
 import { ImplementationPrinciples, LocalReadinessGuide, ReferralContextGuide } from '@/components/implementation/implementation-guidance';
 import { QUALITY_METRIC_LIMIT } from '@/lib/implementation/constants';
+import { CARE_PATHWAYS, RISK_VARIABLES, TIER_COLORS, TIER_THRESHOLDS } from '@/lib/risk-score/constants';
+import { MONITORING_POLICY, MONITORING_SOURCES } from '@/lib/remote-monitoring/constants';
 import { QUALITY_METRICS } from '@/lib/tier-selector/constants';
 
 /* ------------------------------------------------------------------ */
@@ -121,7 +123,9 @@ export function GuideContent() {
   function select(id: string) {
     const url = new URL(window.location.href);
     url.hash = id;
-    window.history.pushState(null, '', url);
+    // Keep the current page's router state. Replacing it can queue a route
+    // restoration that overwrites a subsequent section link.
+    window.history.pushState(window.history.state, '', url);
     setActive(id);
   }
 
@@ -135,14 +139,15 @@ export function GuideContent() {
         <p className="max-w-2xl text-base leading-7 text-muted-foreground">
           Explore a fictional case, find patient tasks or look up a care-team workflow.
         </p>
-        <p className="text-xs text-gray-600 mt-2">Operational clarification &middot; Updated October 2026</p>
+        <p className="text-xs text-gray-600 mt-2">Implementation planning &middot; December 2026 release candidate</p>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Use fictional information in the demonstration and during controlled evaluation. This release does not establish HIPAA readiness or compliance. For clinical operation, your organization must approve use.</p>
       </div>
 
-      <nav aria-label="Start with your task" className="mb-6 grid gap-2 sm:grid-cols-3 print:hidden">
+      <nav aria-label="Start with your task" className="mb-6 grid gap-2 sm:grid-cols-2 print:hidden">
         <Link className="panel inline-flex items-center p-4 text-sm font-semibold text-primary hover:border-input" href="/sandbox">Visitor · Follow a sample case</Link>
         <a className="panel inline-flex items-center p-4 text-sm font-semibold text-primary hover:border-input" href="#daily-workflow-patient">Patient · Find today’s tasks</a>
         <a className="panel inline-flex items-center p-4 text-sm font-semibold text-primary hover:border-input" href="#daily-workflow-provider">Team · Review the daily queue</a>
+        <a className="panel inline-flex items-center p-4 text-sm font-semibold text-primary hover:border-input" href="#implementation-readiness">Implementation team · Rehearse a referral and review a pilot</a>
       </nav>
 
       {/* Reference assistant over the published implementation content */}
@@ -157,8 +162,8 @@ export function GuideContent() {
       </details>
 
       <Section id="implementation-readiness" title="Local Readiness & Training">
-        <ImplementationPrinciples />
         <LocalReadinessGuide />
+        <ImplementationPrinciples />
       </Section>
 
       {/* ============================================================ */}
@@ -199,7 +204,7 @@ export function GuideContent() {
         <div className="rounded-lg border bg-white p-4 text-sm space-y-2">
           <p className="font-medium text-gray-900">The patient journey through the HEARTLAND Protocol:</p>
           <ol className="list-decimal list-inside space-y-1 ml-2">
-            <li><strong>Registration & Linkage</strong> &mdash; Provider invites patient or shares provider code</li>
+            <li><strong>Registration &amp; Linkage</strong> &mdash; New patients receive an email invitation. Existing patients can request linkage with a provider code.</li>
             <li><strong>Onboarding</strong> &mdash; Risk assessment, track assignment, medication setup, education</li>
             <li><strong>Daily Monitoring</strong> &mdash; Patient logs vitals/symptoms; provider reviews dashboard</li>
             <li><strong>Titration Calls</strong> &mdash; Scheduled phone-based medication optimization</li>
@@ -216,18 +221,17 @@ export function GuideContent() {
       <Section id="getting-started" title="Getting Started">
         <h3 className="font-semibold text-gray-900 mb-2">Creating Your Provider Account</h3>
         <div className="space-y-4">
-          <Step n={1} title="Register at the app">
-            <p>Visit <strong>app.heartlandprotocol.org</strong> and click &quot;Register.&quot;</p>
-            <p>Select <strong>&quot;Healthcare Professional&quot;</strong> as your role. Enter your name, email, and create a password.</p>
+          <Step n={1} title="Request professional access">
+            <p>Use the <Link className="font-medium underline" href="/request-access">professional access form</Link>. The team reviews requests and sends approved applicants a personal invitation by email.</p>
           </Step>
           <Step n={2} title="Accept the consent agreement">
-            <p>Read the informed consent dialog that explains this is a clinical implementation tool for professional use only. Click &quot;Accept&quot; to proceed.</p>
+            <p>Open your email invitation and select &quot;Accept invitation.&quot; Review and accept the consent notice, then set your password.</p>
           </Step>
           <Step n={3} title="Access your Provider Portal">
-            <p>After registration, you will be automatically redirected to your <strong>Dashboard</strong>. Your unique <strong>Provider Code</strong> (a 6-character code like &quot;HLP-A3BX&quot;) is generated automatically.</p>
+            <p>Sign in after the team grants provider access. Complete authenticator setup and verification to open your <strong>Dashboard</strong>.</p>
           </Step>
           <Step n={4} title="Assess your facility tier">
-            <p>Navigate to <NavPath path="Sidebar &rarr; Tier Selector" /> and complete the facility resource questionnaire. It describes delivery capacity, not clinical eligibility or a lower standard of care. The individual care plan determines indicated treatment, education and follow-up timing.</p>
+            <p>Open the <Link href="/tier-selector" className="underline">Tier Selector</Link>. Use one fictional location and shift. Leave unsupported choices unknown. The lowest of eight self-reported levels describes a resource profile. Review task coverage and partner acceptance separately. The individual care plan determines treatment, education and follow-up timing.</p>
           </Step>
         </div>
 
@@ -240,7 +244,7 @@ export function GuideContent() {
             <p>Go to <NavPath path="Sidebar &rarr; Invite Patient" />. Enter the patient&apos;s email address and click &quot;Send Invite.&quot;</p>
           </Step>
           <Step n={2} title="Patient receives invite and registers">
-            <p>After the invitation service accepts the request, the recipient opens the email link, completes registration and accepts the consent agreement. Check the recorded relationship before opening the workspace.</p>
+            <p>The recipient opens the email link, accepts the invitation, reviews the consent notice and sets a password. Check the recorded relationship before opening the workspace.</p>
           </Step>
           <Step n={3} title="Confirm linkage">
             <p>Go to <NavPath path="Sidebar &rarr; Patients" /> to see the patient appear in your panel.</p>
@@ -250,7 +254,7 @@ export function GuideContent() {
         <h4 className="font-medium mt-4 mb-2">Option B: Patient Uses Your Provider Code</h4>
         <div className="space-y-4">
           <Step n={1} title="Share your Provider Code">
-            <p>Give the patient your 6-character Provider Code (found at <NavPath path="Sidebar &rarr; Patients &rarr; Manage" />). They can enter this code during registration or later via their &quot;Link Provider&quot; page.</p>
+            <p>A patient who already has an account can sign in and enter your Provider Code on the &quot;Link Provider&quot; page. Find the code at <NavPath path="Sidebar &rarr; Patients &rarr; Manage" />.</p>
           </Step>
           <Step n={2} title="Accept the linkage request">
             <p>When a patient requests linkage, you will see a pending request at <NavPath path="Patients &rarr; Manage" />. Click &quot;Accept&quot; to confirm.</p>
@@ -258,7 +262,7 @@ export function GuideContent() {
         </div>
 
         <Tip>
-          For elderly or technology-limited patients, use Option A (email invite) and assist them with registration during an office visit. For Track B (Analog) patients, register them yourself and manage their data through the provider portal.
+          If a patient needs help, guide them through the email invitation in person. Each invitee accepts their own consent notice and chooses their own password.
         </Tip>
       </Section>
 
@@ -371,7 +375,7 @@ export function GuideContent() {
 
         <div className="space-y-4">
           <Step n={1} title="Check the Alerts inbox">
-            <p>Start your day at <NavPath path="Sidebar &rarr; Alerts" />. Review all <strong>open alerts</strong> sorted by severity. Critical alerts (red) require immediate action. Warning alerts (amber) need attention within 24 hours. Informational alerts (blue) are for awareness.</p>
+            <p>Start your day at <NavPath path="Sidebar &rarr; Alerts" />. Review all <strong>open alerts</strong> with a named licensed reviewer and backup. Apply the local policy for urgency, response times, missed contact and after-hours coverage. Emergency concerns require immediate use of the approved emergency route. Never wait for a dashboard update.</p>
             <p><strong>Alert types:</strong></p>
             <ul className="list-disc list-inside ml-4 mt-1">
               <li><strong>Weight gain 3+ lbs/2 days</strong> (critical) &mdash; Call patient, assess fluid status</li>
@@ -410,12 +414,11 @@ export function GuideContent() {
       {/* ============================================================ */}
       <Section id="risk-calculator" title="Risk Stratification Calculator">
         <p>
-          The HEARTLAND Risk Score is a 10-variable tool that stratifies patients into Low, Moderate, or High risk
-          tiers. Unlike MAGGIC or GWTG-HF scores, it includes <strong>distance to cardiology</strong> and
-          <strong> social support</strong> &mdash; factors critical for rural patients.
+          This proposed score has no validated outcome probabilities. Confirm all ten inputs for the fictional
+          discharge case, including admission measurements. Never substitute a missing input with an assumed negative response.
         </p>
 
-        <h3 className="font-semibold text-gray-900 mt-4 mb-2">Variables (10 total, each scored 0&ndash;2 points)</h3>
+        <h3 className="font-semibold text-gray-900 mt-4 mb-2">Weighted criteria ({RISK_VARIABLES.length} variables, 0&ndash;{TIER_THRESHOLDS.high.max} points)</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
@@ -426,39 +429,35 @@ export function GuideContent() {
               </tr>
             </thead>
             <tbody className="divide-y">
-              <tr><td className="py-1.5 pr-4">Age &ge;75</td><td className="py-1.5 pr-4">2</td><td className="py-1.5">Clinical</td></tr>
-              <tr><td className="py-1.5 pr-4">Prior HF hospitalization (within 6 months)</td><td className="py-1.5 pr-4">2</td><td className="py-1.5">Clinical</td></tr>
-              <tr><td className="py-1.5 pr-4">eGFR &lt;45</td><td className="py-1.5 pr-4">2</td><td className="py-1.5">Laboratory</td></tr>
-              <tr><td className="py-1.5 pr-4">BNP &ge;500 / NT-proBNP &ge;1500</td><td className="py-1.5 pr-4">2</td><td className="py-1.5">Laboratory</td></tr>
-              <tr><td className="py-1.5 pr-4">SBP &lt;100 mmHg</td><td className="py-1.5 pr-4">1</td><td className="py-1.5">Clinical</td></tr>
-              <tr><td className="py-1.5 pr-4">Diabetes mellitus</td><td className="py-1.5 pr-4">1</td><td className="py-1.5">Comorbidity</td></tr>
-              <tr><td className="py-1.5 pr-4">LVEF &lt;30%</td><td className="py-1.5 pr-4">2</td><td className="py-1.5">Cardiac</td></tr>
-              <tr><td className="py-1.5 pr-4">CKM Stage 3&ndash;4</td><td className="py-1.5 pr-4">2</td><td className="py-1.5">Comorbidity</td></tr>
-              <tr><td className="py-1.5 pr-4">Distance to cardiology &gt;50 miles</td><td className="py-1.5 pr-4">1</td><td className="py-1.5">Geographic</td></tr>
-              <tr><td className="py-1.5 pr-4">Lives alone / limited social support</td><td className="py-1.5 pr-4">1</td><td className="py-1.5">Social</td></tr>
+              {RISK_VARIABLES.map(({ key, label, points, category }) => (
+                <tr key={key}>
+                  <th scope="row" className="py-1.5 pr-4 text-left font-normal">{label}</th>
+                  <td className="py-1.5 pr-4">{points}</td>
+                  <td className="py-1.5">{category}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
 
-        <h3 className="font-semibold text-gray-900 mt-6 mb-2">Risk Tiers & Recommended Actions</h3>
+        <h3 className="font-semibold text-gray-900 mt-6 mb-2">Proposed follow-up by risk</h3>
+        <p>The resource tier describes how a team can deliver care. Use the individual clinical plan to set timing.
+          A post-discharge contact, a primary care visit and a titration call serve different purposes.</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="rounded-lg border-l-4 border-emerald-500 bg-emerald-50 p-3">
-            <h4 className="font-medium text-emerald-800">Low Risk (0&ndash;4)</h4>
-            <p className="text-xs text-emerald-700 mt-1">Standard GDMT optimization. Monthly follow-up calls. Track A or B per patient preference.</p>
-          </div>
-          <div className="rounded-lg border-l-4 border-amber-500 bg-amber-50 p-3">
-            <h4 className="font-medium text-amber-800">Moderate Risk (5&ndash;8)</h4>
-            <p className="text-xs text-amber-700 mt-1">Aggressive GDMT titration. Bi-weekly calls. Consider Track A for closer monitoring. RPM billing eligible.</p>
-          </div>
-          <div className="rounded-lg border-l-4 border-red-500 bg-red-50 p-3">
-            <h4 className="font-medium text-red-800">High Risk (9+)</h4>
-            <p className="text-xs text-red-700 mt-1">Weekly titration calls. Daily monitoring required. Consider advanced HF referral. Discharge planning priority.</p>
-          </div>
+          {(["low", "moderate", "high"] as const).map((tier) => {
+            const { min, max } = TIER_THRESHOLDS[tier];
+            const { support, followUp, monitoring } = CARE_PATHWAYS[tier];
+            const color = TIER_COLORS[tier];
+            return (
+              <div key={tier} className={`rounded-lg border-l-4 p-3 ${color.bg} ${color.border}`}>
+                <h4 className="font-medium capitalize">{tier} risk ({tier === "high" ? `≥${min}` : `${min}–${max}`})</h4>
+                <p className="mt-2 text-sm font-semibold">{followUp}</p>
+                <p className="mt-1 text-sm">{support} · {monitoring}</p>
+              </div>
+            );
+          })}
         </div>
-
-        <Tip>
-          Select a patient from the Patient Selector dropdown to auto-save the risk score to their profile. The score appears in their Info tab and is used by the SBAR handoff generator.
-        </Tip>
+        <p>Neither a risk tier nor a monitoring track establishes RPM billing eligibility. Verify the device, service and payer requirements for each case.</p>
       </Section>
 
       {/* ============================================================ */}
@@ -577,11 +576,16 @@ export function GuideContent() {
           Codes 99453, 99445, 99454, 99470, 99457, 99458, and the 98975&ndash;98986 family may be relevant only after independent verification of the current code descriptor, modality, connected-device and automatic-transmission rules, monitoring days, time, communication, supervision, consent, documentation, and payer policy. Descriptors follow the CMS CY 2026 Physician Fee Schedule.
         </p>
         <ul className="list-disc list-inside text-sm space-y-1 ml-4 mt-2">
-          <li>Manual or patient-entered HEARTLAND records do not prove qualifying automatic device transmission.</li>
-          <li>99453 is a one-time setup code, not a monthly one. The 2&ndash;15 day code (99445) and the 16&ndash;30 day code (99454) are alternatives, not additive; so are the first-10-minute code (99470) and the first-20-minute code (99457).</li>
-          <li>Monthly revenue estimates published elsewhere assume at least 16 device-transmission days plus 40&ndash;60 minutes of billed management every month; a base month is one device-supply code plus one management code.</li>
-          <li>No amount, eligibility status, or reimbursement outcome is represented by this app.</li>
-          <li><a className="underline" href="https://www.cms.gov/medicare/payment/fee-schedules/physician/federal-regulation-notices/cms-1832-f" target="_blank" rel="noreferrer">Verify the CMS CY 2026 Physician Fee Schedule</a> and payer-specific policy.</li>
+          <li>{MONITORING_POLICY.device}</li>
+          <li>{MONITORING_POLICY.overlap}</li>
+          <li>{MONITORING_POLICY.funding}</li>
+          <li>{MONITORING_POLICY.nextYear}</li>
+        </ul>
+        <p>Check the relevant payer, year and setting before budgeting. The app cannot establish eligibility.</p>
+        <ul className="list-disc list-inside text-sm space-y-1 ml-4 mt-2">
+          {MONITORING_SOURCES.map(({ url, label }) => (
+            <li key={url}><a className="underline" href={url} target="_blank" rel="noreferrer">{label}</a></li>
+          ))}
         </ul>
       </Section>
 
@@ -711,7 +715,7 @@ export function GuideContent() {
             </ul>
           </Step>
           <Step n={5} title="Print discharge instructions">
-            <p>Click &quot;Print Instructions&quot; to generate a patient-friendly discharge summary appropriate for your facility tier.</p>
+            <p>Use &quot;Print Instructions&quot; for the fictional exercise. Reconcile the individual plan, coverage, urgency and escalation routes before any institutional review.</p>
           </Step>
         </div>
 

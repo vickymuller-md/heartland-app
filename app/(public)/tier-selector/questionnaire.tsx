@@ -23,7 +23,7 @@ import { assessTier } from "@/lib/tier-selector/engine";
 import { PatientSelector, type SelectedPatientData } from "@/components/shared/patient-selector";
 import { saveFacilityTier } from "@/lib/integration/actions";
 import { TierResultCard } from "./tier-result";
-import { ImplementationChecklist } from "./checklist";
+import { ImplementationChecklist, type CoverageMap } from "./checklist";
 import { QualityMetricsTable } from "./quality-metrics";
 import { ASMReadiness } from "./asm-readiness";
 import { PrintLayout } from "./print-layout";
@@ -35,6 +35,9 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
   const [selections, setSelections] = useState<
     Record<string, TierLevel | undefined>
   >({});
+
+  // This separate exercise is never sent to the record, AI or storage.
+  const [coverage, setCoverage] = useState<CoverageMap>({});
 
   // Patient integration state
   const [selectedPatient, setSelectedPatient] = useState<SelectedPatientData['patient'] | null>(null);
@@ -52,7 +55,8 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
   }, [saveState]);
 
   const handleSelect = useCallback(
-    (categoryId: string, level: TierLevel) => {
+    (categoryId: string, level: TierLevel | undefined) => {
+      setCoverage((prev) => ({ ...prev, [categoryId]: undefined }));
       setSelections((prev) => ({ ...prev, [categoryId]: level }));
     },
     [],
@@ -82,6 +86,9 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
 
   return (
     <>
+      <a className="mb-4 inline-flex min-h-11 items-center text-sm font-medium underline print:hidden" href="#coverage-title">
+        Jump to task coverage and printable worksheets
+      </a>
       {/* Screen layout */}
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr] print:hidden">
         {/* Left column: Accordion form */}
@@ -109,13 +116,10 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
                     {cat.description}
                   </p>
                   <RadioGroup
-                    value={
-                      selections[cat.id] !== undefined
-                        ? String(selections[cat.id])
-                        : undefined
-                    }
+                    aria-label={cat.label + " resource profile"}
+                    value={String(selections[cat.id] ?? "unknown")}
                     onValueChange={(val: string) =>
-                      handleSelect(cat.id, Number(val) as TierLevel)
+                      handleSelect(cat.id, val === "unknown" ? undefined : Number(val) as TierLevel)
                     }
                     className="space-y-2"
                   >
@@ -142,6 +146,10 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
                         </div>
                       </label>
                     ))}
+                    <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed p-3 text-sm">
+                      <RadioGroupItem value="unknown" />
+                      Unknown or no matching profile
+                    </label>
                   </RadioGroup>
                 </AccordionContent>
               </AccordionItem>
@@ -150,7 +158,7 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
         </div>
 
         {/* Right column: Progress + Results */}
-        <div className="lg:sticky lg:top-6 lg:self-start space-y-6">
+        <div className="lg:sticky lg:top-6 lg:self-start min-w-0 space-y-6">
           {/* Progress indicator */}
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
             <p className="text-sm font-medium text-gray-700">
@@ -164,7 +172,8 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
             </div>
             {answeredCount < 8 && (
               <p className="mt-2 text-xs text-muted-foreground">
-                Complete all 8 categories to see your tier result.
+                An incomplete profile has no overall tier. Leave unknown resources unresolved.
+                You can still review and print coverage below.
               </p>
             )}
           </div>
@@ -173,10 +182,6 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
           {result && (
             <>
               <TierResultCard result={result} />
-              <ImplementationChecklist
-                result={result}
-                tierLevel={result.overallTier}
-              />
               <QualityMetricsTable tierLevel={result.overallTier} />
               <ASMReadiness />
             </>
@@ -184,9 +189,15 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
         </div>
       </div>
 
+      <ImplementationChecklist
+        coverage={coverage}
+        onChange={(id, row) => setCoverage((prev) => ({ ...prev, [id]: row }))}
+      />
+
       {/* Patient record integration */}
       {clinicalIntegrationEnabled && <div className="mt-6 border-t pt-6 print:hidden">
         <h3 className="text-sm font-medium text-gray-700 mb-3">Save to Patient Record</h3>
+        <p className="mb-3 text-sm">Only the self-reported resource tier can be saved here. The synthetic worksheet stays separate.</p>
         <PatientSelector
           onSelect={(data) => setSelectedPatient(data.patient)}
           selectedPatient={selectedPatient}
@@ -204,7 +215,7 @@ export function TierQuestionnaire({ clinicalIntegrationEnabled = false }: { clin
       </div>}
 
       {/* Print layout */}
-      {result && <PrintLayout result={result} />}
+      <PrintLayout result={result} coverage={coverage} selections={selections} />
     </>
   );
 }

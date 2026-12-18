@@ -7,7 +7,7 @@ import { ImplementationPrinciples } from '@/components/implementation/implementa
 export const metadata: Metadata = {
   title: 'Implementation Tier Selector | HEARTLAND Protocol',
   description:
-    'Assess your facility resources to determine the appropriate HEARTLAND Protocol implementation tier.',
+    'Explore eight self-reported resource domains and rehearse local coverage and regional handoffs with fictional examples.',
 };
 
 /**
@@ -23,13 +23,18 @@ export default async function TierSelectorPage() {
           Implementation Tier Selector
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Assess your facility&apos;s resources to determine the appropriate
-          HEARTLAND Protocol implementation tier.
+          Use a fictional team and shift. Select the closest description for each resource.
+          The lowest of eight levels describes the self-reported profile. Facility type and
+          geography alone cannot determine a tier. Check coverage separately below.
         </p>
+        <a href="/guide#implementation-readiness" target="_blank" rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline">
+          Practice a handoff with a fictional team (new tab)
+        </a>
       </div>
 
       <ProviderPageDisclaimer className="mb-6" />
-      <ImplementationPrinciples />
+      <div className="print:hidden"><ImplementationPrinciples /></div>
 
       <TierQuestionnaire clinicalIntegrationEnabled={clinicalIntegrationEnabled} />
     </div>

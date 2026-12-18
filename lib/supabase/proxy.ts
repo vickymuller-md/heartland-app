@@ -1,6 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import resourcePaths from "../implementation/resources.json";
+
+// Downloading a reviewed static file never requires an identity or a token refresh.
+const educationalResources = new Set(resourcePaths);
+
 // Route classifications for role-based routing
 const PUBLIC_PREFIXES = [
   "/login",
@@ -38,8 +43,6 @@ const PUBLIC_EXACT = new Set<string>([
   "/robots.txt",
   "/sitemap.xml",
   "/manifest.webmanifest",
-  // Sanitized, invariant educational file; do not allow all Markdown or /resources/*.
-  "/resources/heartland-local-readiness-training.md",
 ]);
 
 const STATIC_PREFIXES = ["/api", "/_next", "/favicon.ico"];
@@ -102,6 +105,10 @@ function isPatientRoute(path: string): boolean {
 }
 
 export async function updateSession(request: NextRequest) {
+  if ((request.method === "GET" || request.method === "HEAD") &&
+      educationalResources.has(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(

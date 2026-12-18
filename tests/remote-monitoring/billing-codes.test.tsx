@@ -4,6 +4,9 @@ import {
   BILLING_CODES,
   TIM_HF2_EVIDENCE,
   CMS_2026_PFS_URL,
+  CMS_2027_PFS_URL,
+  MONITORING_POLICY,
+  MONITORING_SOURCES,
 } from '@/lib/remote-monitoring/constants';
 
 // ==========================================================================
@@ -99,11 +102,12 @@ describe('RMON-04: RPM Billing Codes', () => {
     expect(code!.verification).toContain('base-code');
   });
 
-  it('includes the RTM code family 98975-98986 and flags the unpaid codes', () => {
+  it('keeps RTM separate and distinguishes local pricing from a denial', () => {
     const code = BILLING_CODES.find((c) => c.code === '98975-98986');
     expect(code).toBeDefined();
     expect(code!.verification).toContain('Do not substitute');
-    expect(code!.verification).toContain('98978 and 98986 carry no physician fee schedule payment');
+    expect(code!.verification).toContain('local pricing');
+    expect(JSON.stringify(BILLING_CODES)).not.toMatch(/no physician fee schedule payment|\$[0-9]/);
   });
 
   it('includes the CY2026 codes 99445 and 99470 as non-additive alternatives', () => {
@@ -131,7 +135,19 @@ describe('RMON-04: RPM Billing Codes', () => {
     });
   });
 
-  it('links the current CMS CY 2026 fee schedule', () => {
+  it('distinguishes device requirements, eligibility, service overlap and funding', () => {
+    expect(MONITORING_POLICY.device).toContain('automatic transmission');
+    expect(MONITORING_POLICY.overlap).toContain('APCM');
+    expect(MONITORING_POLICY.funding).toContain('no incremental collections');
+    expect(MONITORING_POLICY.nextYear).toContain('separately reportable initiating visit');
+    expect(MONITORING_POLICY.nextYear).toContain('established patients');
+  });
+
+  it('links annual policy sources separately', () => {
+    expect(CMS_2027_PFS_URL).toContain('cy-2027');
+    for (const url of [CMS_2026_PFS_URL, CMS_2027_PFS_URL]) {
+      expect(MONITORING_SOURCES.map((source) => source.url)).toContain(url);
+    }
     expect(CMS_2026_PFS_URL).toContain('cms-1832-f');
   });
 });
@@ -158,8 +174,9 @@ describe('RMON-05: TIM-HF2 Evidence', () => {
     expect(outcome.result).toContain('30% lower all-cause death');
   });
 
-  it('outcome 2: days lost to hospitalization 4.88% vs 6.64%', () => {
+  it('outcome 2: composite primary endpoint 4.88% vs 6.64%', () => {
     const outcome = TIM_HF2_EVIDENCE.outcomes[1];
+    expect(outcome.outcome).toContain('unplanned CV admission or all-cause death (primary endpoint)');
     expect(outcome.result).toContain('4.88%');
     expect(outcome.result).toContain('6.64%');
   });

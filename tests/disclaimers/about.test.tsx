@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import AboutPage from '@/app/(public)/about/page';
+import { APP_VERSION } from '@/lib/app-version';
+import { ASM_MODEL_URL } from '@/lib/tier-selector/constants';
 
 // ==========================================================================
 // ABOUT-01: About page with all 7 content sections
@@ -47,12 +49,24 @@ describe('About Page (ABOUT-01)', () => {
     expect(screen.queryByText(/53% GDMT increase/)).toBeNull();
   });
 
-  it('renders "Federal Alignment" section with 4 programs', () => {
+  it('explains regional transfer coverage and the scope of ASM participation', () => {
     render(<AboutPage />);
-    expect(screen.getByText('Federal Alignment')).toBeInTheDocument();
-    expect(
-      screen.getByText(/Rural Health Transformation Program/),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Coordination with regional specialists' })).toBeInTheDocument();
+    expect(screen.getByText(/Confirm the accepting team for transfers and follow-up/)).toBeInTheDocument();
+    const scope = screen.getByText(/mandatory for selected cardiologists/);
+    expect(scope).toHaveTextContent(/does not enroll a hospital or primary care practice/);
+    expect(screen.getByRole('link', { name: 'Check CMS participation criteria' })).toHaveAttribute('href', ASM_MODEL_URL);
+    expect(screen.queryByText('Federal Alignment')).toBeNull();
+  });
+
+  it('distinguishes the public educational candidate from earlier archived editions', () => {
+    render(<AboutPage />);
+    const note = screen.getByText(/The public app /);
+    expect(note).toHaveTextContent(APP_VERSION);
+    expect(note).toHaveTextContent('v3.5.0-rc.1 toolkit candidate');
+    expect(note).toHaveTextContent('educational simulation only. Clinical review is pending.');
+    expect(note).toHaveTextContent('earlier editions of the toolkit and software');
+    expect(screen.getByRole('link', { name: /toolkit candidate/ })).toHaveAttribute('href', '/resources/heartland-site-and-pilot.md');
   });
 
   it('renders "Open Access" section with Zenodo DOI link', () => {

@@ -64,7 +64,7 @@ export const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
       1: {
         label: 'Score at discharge',
         description:
-          'Basic risk scoring at discharge using available clinical variables. Minimal additional assessment tools.',
+          'Confirm all ten discharge score inputs, including required admission values. Keep unresolved inputs visible.',
         upgradeAction:
           'Add CKM staging to discharge assessment for comprehensive risk profiling.',
       },
@@ -131,12 +131,12 @@ export const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
         description:
           'Dual-track monitoring: digital app-based monitoring for eligible patients, analog track for others.',
         upgradeAction:
-          'Implement automated alerts and Track A with continuous remote monitoring.',
+          'Plan for eligible digital monitoring with assigned reviewers, coverage hours, backup and a downtime route.',
       },
       3: {
-        label: 'Track A with automated alerts',
+        label: 'Track A with remote monitoring',
         description:
-          'Full digital monitoring with automated alert thresholds, remote data transmission, and real-time dashboards.',
+          'A connected-device pathway with a named reviewer and backup. Rehearse missed transmissions and downtime. A dashboard cannot guarantee continuous coverage.',
         upgradeAction: '',
       },
     },
@@ -214,16 +214,16 @@ export const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
           'Add dedicated coordination time and strengthen pharmacy access; pharmacist participation is not restricted to higher tiers.',
       },
       2: {
-        label: 'RN champion, MA, PharmD',
+        label: 'RN champion and MA with pharmacy access when available',
         description:
-          'Dedicated RN champion leading HF program with medical assistant and pharmacist support.',
+          'RN champion coordinates the team with medical assistant support. Verify pharmacy participation and protected hours by role.',
         upgradeAction:
-          'Add RN coordinator role and community health worker to complete the team.',
+          'Check whether protected coordination time and community support can cover the unmet work.',
       },
       3: {
-        label: 'RN coordinator, PharmD, CHW',
+        label: 'Multidisciplinary team and regional coordination',
         description:
-          'Full interdisciplinary team: RN coordinator, pharmacist, and community health worker with defined roles.',
+          'The coordinator tracks accepted regional tasks, return of the plan and local follow-up. Verify pharmacist and community health worker availability.',
         upgradeAction: '',
       },
     },
@@ -236,21 +236,21 @@ export const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
     protocolComponent: 'Module 8',
     levels: {
       1: {
-        label: 'Alternative/Family',
+        label: 'Confirm a willing, appropriate alternative',
         description:
-          'CHW role filled by alternative support: family members, volunteers, or existing staff with CHW training.',
+          'Identify trained staff and willing community or family support for permitted tasks. Keep clinical decisions with authorized professionals.',
         upgradeAction:
-          'Engage trained CHW for high-risk patients with identified social barriers.',
+          'Identify trained community support for unmet needs and confirm availability.',
       },
       2: {
-        label: 'High-risk only',
+        label: 'Targeted capacity for higher needs',
         description:
-          'Trained community health worker assigned to high-risk patients with identified social determinant barriers.',
+          'A trained community health worker provides targeted support based on needs, access barriers and patient preferences.',
         upgradeAction:
           'Integrate CHW as full team member across all risk levels.',
       },
       3: {
-        label: 'Integrated team member',
+        label: 'Integrated community support',
         description:
           'CHW fully integrated into the care team with defined responsibilities, training, and documentation access.',
         upgradeAction: '',
@@ -267,7 +267,7 @@ export const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
       1: {
         label: 'Generic Bridge + coordinated assistance',
         description:
-          'Generic Bridge pathway with medication-access assessment and assistance pursuit whenever indicated, including external navigation support. As of the Walmart $4/$9 generic list effective March 2025 the set runs about $28-$36/month; carvedilol is not on that list, and the set does not include an SGLT2 inhibitor. Prices and program eligibility require local verification; a bridge is not an equivalent substitute for a missing class.',
+          'Verify local prices, eligibility and access. Include assistance pursuit whenever indicated. A bridge is not an equivalent substitute for a missing class.',
         upgradeAction:
           'Add dedicated patient assistance program (PAP) navigation capacity; assistance pursuit is already appropriate at every tier when indicated.',
       },
@@ -276,12 +276,12 @@ export const CATEGORY_DEFINITIONS: CategoryDefinition[] = [
         description:
           'Patient assistance programs actively pursued alongside Generic Bridge for maximum cost reduction.',
         upgradeAction:
-          'Add full navigation with 340B pricing and comprehensive financial support.',
+          'Confirm site-specific pharmacy and program eligibility and plan for denied assistance.',
       },
       3: {
-        label: 'Full navigation + 340B + PAP',
+        label: 'Coordinated assistance and locally verified access',
         description:
-          'Comprehensive financial navigation: 340B pricing (if eligible), patient assistance programs, and Generic Bridge.',
+          'Coordinate assistance with pharmacy and community partners. Verify 340B eligibility where relevant and track actual medication access.',
         upgradeAction: '',
       },
     },
@@ -329,12 +329,22 @@ export const QUALITY_METRICS: QualityMetric[] = [
 // ASM 2027 Readiness -- 6 preparatory items
 // Source: reference/clinical_content.md Module 8, Section 8.3
 // ==========================================================================
+export const ASM_SCOPE =
+  'The CMS Ambulatory Specialty Model (ASM) runs from January 1, 2027 through December 31, 2031. ' +
+  'For heart failure, participation is mandatory for selected cardiologists in designated areas who treat people with Original Medicare, subject to applicable exceptions. ' +
+  'Using HEARTLAND does not enroll a hospital or primary care practice in ASM.';
+
+export const ASM_PLANNING_NOTE =
+  'These local planning steps do not establish ASM participation, compliance or payment eligibility.';
+
+export const ASM_MODEL_URL = 'https://www.cms.gov/priorities/innovation/innovation-models/asm';
+
 export const ASM_READINESS_ITEMS: ASMReadinessItem[] = [
   {
     id: 'cms-register',
     label: 'Register for CMS Innovation Center updates',
     description:
-      'Sign up for CMS Innovation Center notifications to track ASM 2027 mandatory model timeline, requirements, and participation deadlines.',
+      'Check the CMS participant list for the specialist and practice location. Confirm any coordination responsibilities with the participating team.',
   },
   {
     id: 'baseline-metrics',
@@ -346,19 +356,19 @@ export const ASM_READINESS_ITEMS: ASMReadinessItem[] = [
     id: 'gdmt-optimization',
     label: 'Implement structured GDMT optimization',
     description:
-      'Adopt a standardized protocol for GDMT initiation and titration, tracking the percentage of eligible patients on target doses of all 4 medication classes.',
+      'Track indicated therapy, tolerability, laboratory follow-up and documented barriers. Preserve clinical judgment and report unmet needs.',
   },
   {
     id: 'telehealth',
     label: 'Document telehealth capabilities',
     description:
-      'Inventory current telehealth infrastructure including video visit platforms, remote monitoring devices, and patient connectivity. Document billing workflows for RPM codes (CPT 99453-99458).',
+      'Inventory current telehealth infrastructure including video visit platforms, remote monitoring devices, and patient connectivity. Verify device, transmission, documentation and payer requirements before assuming RPM billing eligibility.',
   },
   {
     id: 'hrrp-review',
     label: 'Review HRRP readmission history',
     description:
-      'Analyze Hospital Readmissions Reduction Program (HRRP) data to identify trends, high-risk patient populations, and opportunities for targeted intervention.',
+      'If the hospital participates in the separate Hospital Readmissions Reduction Program (HRRP), review local readmission trends for quality improvement.',
   },
   {
     id: 'teleconsult',

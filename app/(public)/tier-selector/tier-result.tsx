@@ -20,7 +20,7 @@ export function TierResultCard({ result }: TierResultCardProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Assessment Result</CardTitle>
+        <CardTitle>Self-reported resource profile</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Overall tier badge */}
@@ -79,7 +79,7 @@ export function TierResultCard({ result }: TierResultCardProps) {
                   <span className="font-medium">{rec.category}</span>
                   <span className="text-muted-foreground">
                     {" "}
-                    (Tier {rec.currentLevel} \u2192 Tier {rec.targetLevel})
+                    (Tier {rec.currentLevel} → Tier {rec.targetLevel})
                   </span>
                   <p className="mt-0.5 text-xs text-muted-foreground">
                     {rec.action}

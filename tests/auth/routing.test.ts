@@ -4,6 +4,7 @@ import path from 'path';
 import { getSafeConfirmRedirect } from '@/lib/auth/redirects';
 import { NextRequest } from 'next/server';
 import { updateSession } from '@/lib/supabase/proxy';
+import resources from '@/lib/implementation/resources.json';
 
 const { getClaims, from } = vi.hoisted(() => ({ getClaims: vi.fn(), from: vi.fn() }));
 vi.mock('@supabase/ssr', () => ({
@@ -34,7 +35,29 @@ describe('Public offline document boundary', () => {
     }
   });
 
-  it.each(['/~offline/child', '/~offline-other', '/patients', '/dashboard', '/today']) (
+  it.each(resources)('serves an exact static exercise without querying a session: %s', async (pathname) => {
+    expect(fs.statSync(path.resolve(__dirname, '../../public' + pathname)).size).toBeGreaterThan(1000);
+    for (const method of ['GET', 'HEAD']) {
+      const response = await updateSession(new NextRequest('https://app.example.test' + pathname, { method }));
+      expect(response.status).toBe(200);
+      expect(response.headers.get('location')).toBeNull();
+    }
+    expect(getClaims).not.toHaveBeenCalled();
+    expect(from).not.toHaveBeenCalled();
+  });
+
+  it('allows only the specific educational files on the offline page', () => {
+    const offline = fs.readFileSync(path.resolve(__dirname, '../../app/~offline/page.tsx'), 'utf8');
+    expect(resources).toHaveLength(7);
+    expect(new Set(resources).size).toBe(7);
+    for (const url of resources) {
+      expect(url).toMatch(/^\/resources\/heartland-[a-z-]+\.(?:pdf|xlsx|md|html)$/);
+      expect(offline).toContain('href="' + url + '"');
+    }
+  });
+
+  it.each(['/resources/private.md', '/resources/heartland-overview.pdf/extra', '/resources/private.xlsx',
+    '/resources/heartland-site-worksheets.pdf.bak', '/~offline/child', '/~offline-other', '/patients', '/dashboard', '/today']) (
     'does not extend public access to %s', async (pathname) => {
       const response = await updateSession(new NextRequest(`https://app.example.test${pathname}`));
       expect(response.status).toBe(307);

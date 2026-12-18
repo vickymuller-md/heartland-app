@@ -1,6 +1,8 @@
 # HEARTLAND local readiness and training pack
 
-Educational preparation edition — 1 October 2026. Public educational edition.
+**v3.5.0-rc.1 · 18 December 2026 · Candidate pending clinical review.**
+
+Use the [site and pilot guide](heartland-site-and-pilot.md) to describe local resources and the [printable worksheets](heartland-site-worksheets.pdf) to record exercises. This edition retains the twelve original scenarios and adds a linked rural-to-regional rehearsal. Use the original observer categories and record which steps remain untested.
 
 **For synthetic tabletop preparation only. Not authorization for patient care or a pilot.**
 This pack can be completed on paper or in an offline text editor. No application, account, internet
@@ -20,7 +22,7 @@ institution must supply the applicable clinical and operational policies before 
 No clinical emergency is assigned to a routine application queue by this pack. The institution's
 approved emergency route must be explicit; absent that route, the readiness gate is unresolved.
 
-The published Toolkit V3.4 §4.5 supplies the seven-stage evidence chain used below. This preparation
+Toolkit §4.5 supplies the seven-stage evidence chain used below. This preparation
 edition adds explicit pharmacy participation, context-sensitive referral and respectful escalation.
 It is not an institution-specific training approval, professional credential or clinical acceptance
 of a new deployment. A completed exercise never substitutes for those decisions.
@@ -348,18 +350,16 @@ A future change in clinical policy, content version, workflow, access model or c
 requires impact review and relevant repeated scenarios. Preserve prior exercise outcomes as dated
 evidence; do not rewrite them as approval of the changed version.
 
-## 11. Publication status and remaining adoption gates
+## 11. Cross-site rehearsal and limits
 
-The 1 October release records identify Toolkit V3.4, App v1.10.0 and Pocket Guide v0.2.1 as published.
-The App runtime also includes later citation/footer/test corrections. That status is distinct from
-institutional deployment or patient use. This pack does not remove the following gates:
+Combine S01, S09, S11 and S12 with the [site and pilot guide](heartland-site-and-pilot.md). One team sends a request. A regional team is asked to accept only a particular task. Restore the record after an outage. The observer checks that both teams can show what is still open, who accepted the next step and how the plan returns. Keep the four original scenario ratings separate.
 
-- Urgency, out-of-hours responsibility and post-closure recurrence require actual clinical policies.
-  Application priority labels are not validated clinical response guarantees.
-- Coverage requires named human primary/backup and an accepted contingency, not a template alone.
-- Separate ambulatory entry remains deferred. ESSI instrument/version/scoring adjudication remains open.
-- Use the current card library and each card's own prototype/distribution limitations. Historical
-  card versions are not silently substituted as newly approved training material.
+In the synthetic exercise, each team must show evidence of its own availability and fallback. A partner's specialty or location alone establishes neither. A patient's preference for telephone or paper does not excuse a missing review. Pause if an urgent item lacks an owner, if a responder infers approval from delivery, or if a participant handles actual clinical information. Correct the gap and rehearse again.
+
+### Decisions still required
+
+A resource profile has no authority to determine patient eligibility or modify indicated care. Rehearsal performance does not confer clinical privileges. The team must resolve clinical policy, urgency, staffing, after-hours coverage, data protection, storage, sharing, consent, language access and technical recovery with the relevant institution. The role responsible for clinical assessment must have local authorization.
+
 - The public sandbox release contains 58 synthetic clips (31 English, 27 Spanish). Automated
   transcription and technical checks are not human listening or pronunciation certification.
   Playback release does not authorize real calls, clinical use or assumptions of patient understanding.
@@ -367,12 +367,5 @@ institutional deployment or patient use. This pack does not remove the following
 - Deployed work records distinguish request, collection, result/version, review, communication and
   evidenced closure. Technical verification does not prove that a team delivered those steps to patients.
   External notification dispatch and institution-gated background processes remain disabled.
-- Recipient/patient erasure, retention, vendor/institutional approval and live operational verification
-  remain separate adoption requirements. A public sandbox is synthetic, not evidence of patient care.
-- Patient pilot work remains outside the requested execution. No recruitment, patient data or outcomes
-  are produced by these materials.
 
-Public references: [Toolkit V3.4](https://zenodo.org/records/23073640),
-[App v1.10.0 archive](https://zenodo.org/records/23074656), and
-[Pocket Guide v0.2.1 archive](https://zenodo.org/records/23074675).
-These are exact historical releases, not automatic claims about the latest version.
+Use each card's own version and restrictions. Do not distribute a prototype as a clinical instruction. A synthetic recording does not demonstrate patient understanding or authorize a real call. No alert or message in this exercise should reach a live service. A separate ambulatory entry pathway, the social support measure and its missing-data rules need further review. This candidate reports no patient pilot, institutional adoption, study activation or clinical validation.

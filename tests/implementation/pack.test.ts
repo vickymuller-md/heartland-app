@@ -5,6 +5,17 @@ import { describe, expect, it } from 'vitest';
 const pack = readFileSync(new URL('../../public/resources/heartland-local-readiness-training.md', import.meta.url), 'utf8');
 const guide = readFileSync(new URL('../../app/(public)/guide/_components/guide-content.tsx', import.meta.url), 'utf8');
 describe('public readiness pack', () => {
+  it('ships synthetic coverage instructions and a printable companion alongside the rehearsal pack', () => {
+    const siteGuide = readFileSync(new URL('../../public/resources/heartland-site-and-pilot.md', import.meta.url), 'utf8');
+    const worksheet = readFileSync(new URL('../../public/resources/heartland-site-worksheets.pdf', import.meta.url));
+    expect(worksheet.subarray(0, 5).toString()).toBe('%PDF-');
+    expect(siteGuide).toContain('Synthetic exercises only');
+    expect(siteGuide).toContain('heartland-site-worksheets.pdf');
+    expect(siteGuide).toContain('heartland-local-readiness-training.md');
+    expect(siteGuide).not.toMatch(/\/Users\/|backups\/|reviewer_correspondence|mail\.google\.com/);
+    expect(pack).toContain('heartland-site-and-pilot.md');
+  });
+
   it('retains twelve distinct scenarios and usable blank worksheets', () => {
     const ids = [...pack.matchAll(/^\|(S\d{2}) —/gm)].map((match) => match[1]);
     expect(ids).toEqual(Array.from({ length: 12 }, (_, i) => `S${String(i + 1).padStart(2, '0')}`));

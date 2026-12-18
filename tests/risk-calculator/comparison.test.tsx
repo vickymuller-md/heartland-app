@@ -46,14 +46,13 @@ describe('ComparisonTable (RISK-04)', () => {
     expect(cells[4].textContent).toBe('Yes');
   });
 
-  it('shows "Yes" for rurality only in HEARTLAND column', () => {
+  it('distinguishes access variables from a rurality code and leaves feasibility open', () => {
     render(<ComparisonTable />);
-    const ruralityRow = screen.getByText('Rurality').closest('tr')!;
-    const cells = ruralityRow.querySelectorAll('td');
-    expect(cells[1].textContent).toBe('No');
-    expect(cells[2].textContent).toBe('No');
-    expect(cells[3].textContent).toBe('No');
-    expect(cells[4].textContent).toBe('Yes');
+    const rurality = screen.getByText('Rurality code as an input').closest('tr')!;
+    expect(rurality.querySelectorAll('td')[4]).toHaveTextContent(/^No$/);
+    const feasibility = screen.getByText('Primary care feasibility').closest('tr')!;
+    expect(feasibility.querySelectorAll('td')[4]).toHaveTextContent(/^To be tested$/);
+    expect(screen.getByText('1-, 2- and 3-year survival')).toBeVisible();
   });
 
   it('describes the HEARTLAND outcome as a monitoring assignment, not a prediction', () => {

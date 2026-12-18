@@ -62,10 +62,10 @@ export function ComparisonTable() {
       </div>
 
       <p className="mt-2 text-xs text-muted-foreground">
-        The HEARTLAND framework incorporates geographic and social determinants
-        that are absent from traditional prognostic scores. It is a pragmatic
-        heuristic that has not been validated, so it is not a direct competitor
-        to mortality-prognostic scores. The comparison above describes
+        HEARTLAND includes distance to cardiology and limited social support.
+        It uses no county or census tract rurality code. It is a pragmatic
+        heuristic that has not been validated. A site still needs to test the
+        workload and availability of inputs. The comparison above describes
         structural differences, not relative predictive performance.
       </p>
     </div>

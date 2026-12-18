@@ -90,6 +90,15 @@ describe('CATEGORY_DEFINITIONS', () => {
     expect(financial.levels[1].description).toContain('assistance pursuit whenever indicated');
     expect(financial.levels[1].description).toContain('not an equivalent substitute');
     expect(financial.levels[1].upgradeAction).toContain('every tier');
+    expect(financial.levels[3].label).not.toContain('340B');
+    expect(financial.levels[3].description).toContain('Verify 340B eligibility');
+  });
+
+  it('keeps community coverage voluntary and separate from risk categories', () => {
+    const chw = CATEGORY_DEFINITIONS.find((c) => c.id === 'chw')!;
+    expect(chw.levels[1].label).toContain('willing');
+    expect(chw.levels[2].description).toContain('patient preferences');
+    expect(chw.levels[2].label).not.toContain('High-risk only');
   });
 
   it('monitoring Tier 2 description matches protocol', () => {

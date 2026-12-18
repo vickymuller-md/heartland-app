@@ -1,4 +1,6 @@
-# HEARTLAND Protocol — Operational Clarification for App Development
+# HEARTLAND implementation toolkit — application reference
+
+**Working edition for v3.5.0-rc.1.** The operational revisions in §§5.3 and 8 are proposals pending clinical review. Use only for synthetic exercises. The archive identifiers below refer to earlier editions.
 
 Source: published Toolkit V3.4.1, Zenodo 10.5281/zenodo.23076249 (`protocol_v341.Rmd` + `tables_v341.R`, October 2026). Predecessor Toolkit V3.4: Zenodo 10.5281/zenodo.23073640, preserved unchanged. This reference incorporates the successor's operational clarifications and is not identical to archived V3.4. Publication does not establish clinical validation or authorize patient use; prototype and local-policy limitations remain in force.
 
@@ -45,15 +47,17 @@ Prevalence: Li and Wei (2025), NHANES 1999-2018, 34,809 adults; doi:10.1016/j.aj
 | Characteristic | MAGGIC | GWTG-HF | SHFM | HEARTLAND |
 |-|-|-|-|-|
 | Number of variables | 13 | 7 | 24+ | **10** |
-| Outcome addressed | 1-3 year mortality | In-hospital mortality | 1-5 year survival | **Monitoring intensity assignment (not an event prediction)** |
+| Outcome addressed | 1-3 year mortality | In-hospital mortality | 1-, 2- and 3-year survival | **Monitoring intensity assignment (not an event prediction)** |
 | Distance to care | No | No | No | **Yes** |
 | Social support | No | No | No | **Yes** |
-| Rurality | No | No | No | **Yes** |
-| Primary care feasibility | Moderate | Low (hospital-designed) | Low (complex) | **High** |
-| Validation status | Validated (39,372 patients, 30 studies) | Validated (hospital registry) | Validated (multiple cohorts) | **Pragmatic heuristic (not yet validated)** |
-| Intended use | Prognostic | Prognostic | Prognostic | **Implementation support (monitoring intensity assignment)** |
+| Rurality code as an input | No | No | No | **No** |
+| Primary care feasibility | Not assessed here | Not assessed here | Not assessed here | **To be tested** |
+| Validation status | Developed using 30 studies | Validated (hospital registry) | Validated (multiple cohorts) | **Pragmatic heuristic (not yet validated)** |
+| Intended use | Prognostic | Prognostic | Prognostic | **Clinical implementation support** |
 
 **IMPORTANT DISCLAIMER:** This score is a **non-validated implementation heuristic** designed to supplement — not replace — validated prognostic instruments such as the MAGGIC score. It has not been statistically validated through derivation/validation cohorts with ROC analysis or calibration testing. The instrument yields **points, not a predicted probability**: no probability of death, readmission or any other event is implied, published or derivable from a HEARTLAND score or tier, and the comparison in Table 6 describes structural differences between instruments, not relative predictive performance. Its intended use is to assign **monitoring intensity** at discharge. Formal validation using registry data linked with geographic and social determinant variables represents a planned next step.
+
+The [MAGGIC development study](https://pubmed.ncbi.nlm.nih.gov/23095984/) and [Seattle Heart Failure Model study](https://pubmed.ncbi.nlm.nih.gov/16534009/) address prognosis. Neither study tested HEARTLAND. Travel distance and social support are inputs in this heuristic. A geographic classification is not.
 
 **Key evidence supporting rural-specific variables:**
 - Rurality independently associated with higher risk of incident HF (Turecamo et al., JAMA Cardiol 2023)
@@ -273,29 +277,25 @@ TIM-HF2 (Koehler et al., *Lancet* 2018), with its pre-specified geospatial analy
 
 **Renal-function alerting.** See Module 3.3: eGFR <15 mL/min/1.73m² is the emergency threshold applied when a laboratory result is entered; eGFR <30 mL/min/1.73m² is the threshold applied by the daily monitoring scan.
 
-### 5.3 Billing Codes (CY2026)
+### 5.3 Monitoring costs and service verification
 
-| Code | Description | National Non-Facility Payment, CY2026 PFS |
+Estimate protected hours by role, including repeat calls, supervision, training and backup coverage. Count launch expenses separately from recurring staff, equipment, connectivity and partner costs. Start with no incremental collections. Identify a source of support for each gap. Report billed, allowed, denied and collected amounts separately. A resource profile, risk score or monitoring pathway cannot establish payment eligibility.
+
+**CY2026 reference.** Confirm the service year, payer, site, qualified professional, device, data transmission, consent, monitoring days, documented time, interactive contact, supervision and overlapping activities. Medicare remote physiologic monitoring (RPM) requires a qualifying device with automatic transmission. Telephone, paper and manual logs remain useful for follow-up but cannot alone establish Medicare RPM eligibility.
+
+| Service | Codes to check | Verification |
 |-|-|-|
-| 99453 | RPM setup and patient education — ONE-TIME, not monthly | $21.71 |
-| 99445 | RPM device supply, 2-15 days of data in 30 days (NEW in CY2026) | $52.11 |
-| 99454 | RPM device supply, 16-30 days of data in 30 days (descriptor REVISED for CY2026) | $52.11 |
-| 99470 | RPM treatment management, first 10 min (NEW in CY2026) | $26.05 |
-| 99457 | RPM treatment management, first 20 min | $51.77 |
-| 99458 | RPM treatment management, each additional 20 min | $41.42 |
-| 98984-98986 / 98976-98980 / 98979 | RTM family, expanded in CY2026 (device supply and management, same 2-15 / 16-30 day and 10 / 20 minute structure) | $26.39-$52.11 |
-| 98978 and 98986 | RTM device supply (CBT) | Status C — NOT paid under the PFS |
+| RPM setup and education | 99453 | Confirm episode and one-time setup rules. |
+| RPM device supply | 99445 or 99454 | Check 2–15 or 16–30 days of qualifying data in 30 days, respectively. Use the applicable alternative only. |
+| RPM management | 99470 or 99457 | Check the first 10 or first 20 minutes, respectively. Verify interactive communication and choose only the applicable base code. |
+| Additional RPM management | 99458 | Check each additional 20 minutes and required base code. |
+| Remote therapeutic monitoring (RTM) | Selected codes in the 98975–98986 family | Check service, device, modality and payer separately. Status C means local pricing by the Medicare Administrative Contractor. Check the current status for the specific code. |
 
-**Source and date:** national non-facility amounts computed from the CMS CY2026 Physician Fee Schedule Relative Value File (released 30 June 2026) as non-facility total RVU × the CY2026 conversion factor of $33.40 (non-qualifying APM); the qualifying-APM factor is $33.57. Verified 2026-09-17. Amounts are national and unadjusted for locality; confirm current rates before billing.
+For Rural Health Clinics (RHCs) and Federally Qualified Health Centers (FQHCs), check permitted combinations and advanced primary care management (APCM) requirements separately. Avoid double counting time or automatically adding another service.
 
-**Code composition rules (CY2026 final rule).** The 2-15 day device-supply codes (99445, 98984-98986) and the 16-30 day codes (99454, 98976-98978) are **alternatives, not additive**. The first-10-minute codes (99470, 98979) and the first-20-minute codes (99457, 98980) are likewise **alternatives, not additive**. **G0511 and G0512 no longer exist in the CY2026 PFS** and must not be billed; RHC and FQHC care-management billing moved to individual codes plus the Advanced Primary Care Management codes G0556, G0557 and G0558.
+**CY2027 changes.** Medicare revises payment calculations, requires a separately reportable initiating visit at the start of RPM or RTM and limits RTM to established patients. Recheck the rule applicable to the service date with the billing team.
 
-**Revenue potential — facility revenue, with its assumptions stated.** These are revenue to the billing facility, not patient savings and not a clinical outcome; 99453 is excluded because it is a one-time setup:
-- Base case, 99454 + 99457 (≥16 days of device data and 20 minutes of management): **$103.88/month**
-- With 20 additional minutes, + 99458: **$145.30/month**
-- With 40 additional minutes, + 2 × 99458: **$186.72/month**
-
-The previously published "$150-200/month" is reachable **only** with ≥16 days of device data **and** 40-60 minutes of billed management every month. Facilities should plan against the base case.
+CMS sources reviewed 18 December 2026: [RPM device requirements](https://www.cms.gov/medicare/coverage/telehealth/remote-patient-monitoring), [monitoring tables 5 and 6](https://www.cms.gov/medicare/payment/fee-schedules/physician-fee-schedule/care-management/transitional-care-management-services), [status indicators](https://www.cms.gov/help/status-indicators), [RHC and FQHC services](https://www.cms.gov/files/document/r13600bp.pdf#page=16) and [CY2027 final rule](https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule).
 
 ### Track Assignment Form (Table 4)
 
@@ -410,6 +410,10 @@ Candidates: NYHA I-II, stable GDMT ≥4 weeks, willing to participate.
 
 ### 8.2 Implementation Tiers Summary (Table 2)
 
+Use these profiles as examples for each function and shift. A facility type, number of beds or geographic classification cannot determine clinical capability. Rural Emergency Hospitals can coordinate emergency, observation and available outpatient transitions without an assumed acute inpatient ward. Verify access, governance, travel and support directly with each team. See [CMS rural emergency hospital guidance](https://www.cms.gov/medicare/health-safety-standards/certification-compliance/rural-emergency-hospitals).
+
+For each domain, document local evidence and hours. Mark demonstrated local coverage (L), a partner who accepted the specified task (P), a confirmed gap (G) or unverified coverage (U). A blank remains unverified. A safety gap requires remediation at any tier. Keep the Tier Selector’s lowest of eight self-reported levels separate from this review. Never assign Tier 1 just to fill an unknown.
+
 | Component | Tier 1 (Minimal) | Tier 2 (Standard) | Tier 3 (Advanced) |
 |-|-|-|-|
 | Risk Stratification | Score at discharge | Full CKM + Score | Full CKM + Score |
@@ -418,8 +422,8 @@ Candidates: NYHA I-II, stable GDMT ≥4 weeks, willing to participate.
 | Discharge Education | Teach-back, all 8 domains (condensed format) | Teach-back, all 8 domains | Teach-back, all 8 domains, CHW-reinforced |
 | Follow-up | Risk-led timing (Module 1.3); phone/paper with named coverage | Risk-led timing (Module 1.3); coordinated visits and backup | Risk-led timing (Module 1.3); multidisciplinary coverage |
 | Staffing | Named clinician with RN/MA; local/remote pharmacist option | RN champion, MA, pharmacist when available | Multidisciplinary team with pharmacist and CHW when available |
-| CHW | Alternative/Family | High-risk only | Full integration |
-| Financial | Generic Bridge + coordinated assistance when indicated | PAP pursuit + Generic Bridge | PAP pursuit + Generic Bridge |
+| CHW | Confirm a willing, appropriate alternative | Targeted capacity for higher needs | Integrated community support |
+| Financial | Generic Bridge + coordinated assistance when indicated | PAP pursuit + Generic Bridge | Coordinated assistance and locally verified access |
 
 **Principle:** clinical indication, severity, tolerability and safe monitoring determine the care plan and timing. Resource tier determines delivery format and support, not a lower treatment goal. Record unmet needs, a named owner and a plan for additional support or referral. Community, ambulatory or remote pharmacists may participate at every tier; a tier label neither requires nor excludes a particular professional.
 
@@ -427,20 +431,21 @@ Candidates: NYHA I-II, stable GDMT ≥4 weeks, willing to participate.
 
 ### Local Readiness and Training
 
+Test the referral in both directions. Document the sending role, receiver, reason, urgency, due time, escalation route and backup. The sender retains each task until acceptance. A consultation alone does not transfer overall care. Confirm the returned plan, follow-up owner and communication with the patient or caregiver. Follow emergency procedures immediately without waiting for routine acceptance.
+
 Before any institutional evaluation, map site-specific competence, authority, workload, pharmacy access, primary/backup coverage, laboratory/referral availability and emergency routes. Hold a team huddle and rehearse paper/telephone and digital workflows using fictional cases. Document observed performance, unresolved gaps, remediation and repeat assessment. Respond to concerns respectfully regardless of role or seniority.
 
 The public readiness pack provides worksheets and 12 synthetic scenarios: pending transfer, missed collection, absent classification, later evidence after closure, lost save response, uncertain delivery, revoked access, corrected result, unconfirmed contact, unverified recording, unresolved medication/referral request and downtime during a coverage change. A prepared pack or completed worksheet is not proof of training delivered, clinical competence, adoption or permission for patient use. Separate ambulatory-entry validation and a patient pilot remain deferred.
 
-### 8.3 Value-Based Payment Preparation (ASM 2027)
+### 8.3 Coordination with participating specialists
 
-**Context:** CMS specifies five performance years for the Ambulatory Specialty Model (ASM), from **1 January 2027 through 31 December 2031**. It is mandatory for **selected specialists** caring for Original Medicare beneficiaries with heart failure or low back pain, not for every rural hospital, primary care practice or HEARTLAND adopter. Preparation here means checking actual participation and coordination requirements, not asserting eligibility, compliance, reimbursement or a demonstrated effect of HEARTLAND. Source: CMS Innovation Center ASM model page, accessed 21 September 2026.
+The [CMS Ambulatory Specialty Model](https://www.cms.gov/priorities/innovation/innovation-models/asm) runs from **1 January 2027 through 31 December 2031**. Participation is mandatory for **selected specialists** treating people with Original Medicare, not for every rural hospital or primary care practice. For heart failure, CMS selects individual cardiologists in designated geographic areas. Verify the specialist and practice against the list for the performance year and any applicable exceptions. Confirm coordination responsibilities directly. Using HEARTLAND does not establish participation, compliance or payment.
 
-- Register for CMS Innovation Center updates
-- Establish baseline quality metrics
-- Implement structured GDMT optimization
-- Document telehealth capabilities
-- Review HRRP readmission history
-- Establish specialist teleconsult relationships
+### 8.4 Proposed feasibility assessment
+
+Use the site and pilot worksheets with synthetic scenarios. Include local staff, patient and caregiver perspectives, a regional partner, a clinical lead, a site coordinator and an executive sponsor. Rehearse failed contact, an absent reviewer, an unaccepted transfer and downtime. Require observed remediation and retest of any failed safety step.
+
+A proposed 90-day feasibility assessment at one or two rural sites requires separate institutional determinations, data access and privacy safeguards, clinical review, consent arrangements, staffing and funding. Prespecify denominators, response targets, observation minimums and stop criteria. Review exceptions weekly, workload and feedback monthly, and progression at day 90. Escalate safety events immediately. Consider a conditional extension up to 12 months in total only after explicit review. Short process measures cannot demonstrate clinical benefit or validate the risk score.
 
 ---
 
